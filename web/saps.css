@@ -155,3 +155,4 @@ html.saps-web .saps-btn.saps-ticket{flex:1!important}
 }
 html.saps-web a.ticket,html.saps-web a.ticket:visited,html.saps-web a.ticket:hover{color:#fff!important}
 html.saps-web .saps-vnav{margin:14px 0}
+html.saps-web .saps-aa-note{text-align:center;color:#fff;background:rgba(0,0,0,.75);padding:8px 12px;margin:10px auto;max-width:900px;font-size:15px}
