@@ -283,6 +283,13 @@
     viewer.appendChild(b);
   }
   var viewerCtx = null;
+  window.SAPS_openFlyer = function (file) {
+    var day;
+    try { day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { day = ''; }
+    var list = ((window.SAPS_SHOWS || {})[day] || []).map(function (x) { return x[0]; });
+    viewerCtx = list.indexOf(file) >= 0 ? list : [file];
+    if (window.openViewer) window.openViewer('images/' + encodeURIComponent(file));
+  };
   document.addEventListener('click', function (e) {
     var img = e.target && e.target.closest ? e.target.closest('img') : null;
     if (!img || (viewer && viewer.contains(img))) return;
@@ -537,7 +544,8 @@
         for (var pi = 1; pi <= pages; pi++) nav += '<button type="button" data-page="' + pi + '"' + (pi === venuePage ? ' class="saps-current"' : '') + '>' + pi + '</button>';
         nav += '</div>';
       }
-      html += '</select></div>' + nav + '<div id="sapsVenueList"></div>' + nav;
+      var mapBox = !single && venuePage === 1 ? '<div class="saps-mapbox"><iframe src="map.html?embed=1" title="Map of today\'s shows" loading="lazy"></iframe></div>' : '';
+      html += '</select></div>' + mapBox + nav + '<div id="sapsVenueList"></div>' + nav;
       venuesPanel.innerHTML = html;
       var list = venuesPanel.querySelector('#sapsVenueList');
       var shown = single ? [pickedVenue] : order.slice((venuePage - 1) * VENUES_PER_PAGE, venuePage * VENUES_PER_PAGE);
