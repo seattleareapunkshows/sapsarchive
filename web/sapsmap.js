@@ -37,14 +37,22 @@
   }
 
   var day = today();
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var days = [day];
+  var from = params.get('from'), to = params.get('to');
+  if (from && to && /^\d{4}-\d{2}-\d{2}$/.test(from) && /^\d{4}-\d{2}-\d{2}$/.test(to) && from <= to) {
+    days = [];
+    for (var cur = new Date(from + 'T12:00:00'); iso(cur) <= to && days.length < 31; cur.setDate(cur.getDate() + 1)) days.push(iso(cur));
+    day = days[0];
+  }
   var groups = {}, order = [];
-  (SHOWS[day] || []).forEach(function (s) {
+  days.forEach(function (dd) { (SHOWS[dd] || []).forEach(function (s) {
     var v = byName[s[1]], pos = GEO[s[1]];
     if (!v || !pos) return;
     if (allAgesOnly && v.allAges === 'no') return;
     if (!groups[v.name]) { groups[v.name] = { v: v, pos: pos, files: [] }; order.push(v.name); }
     groups[v.name].files.push(s[0]);
-  });
+  }); });
 
   var map = window.SAPS_MAP = L.map('map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true, maxZoom: 18 });
   var OSM = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
@@ -70,6 +78,9 @@
     window.open(img('images', file), '_blank', 'noopener');
   }
   function openLink(url) {
+    try {
+      if (window.parent !== window && window.parent.SAPS_openLink) { window.parent.SAPS_openLink(url); return; }
+    } catch (e) {}
     try {
       if (window.SAPSMapHost && window.SAPSMapHost.openLink) { window.SAPSMapHost.openLink(url); return; }
     } catch (e) {}
@@ -124,16 +135,21 @@
   label.onAdd = function () {
     var d = new Date(day + 'T12:00:00');
     var nice = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    if (days.length > 1) {
+      var opt = { weekday: 'short', month: 'short', day: 'numeric' };
+      nice = d.toLocaleDateString('en-US', opt) + ' \u2013 ' + new Date(days[days.length - 1] + 'T12:00:00').toLocaleDateString('en-US', opt);
+    }
+    var heading = (params.get('label') || 'Shows today').slice(0, 40);
     var shows = order.reduce(function (a, k) { return a + groups[k].files.length; }, 0);
-    var missing = ((window.SAPS_UNPLACED || {})[day] || []).filter(function (n, i, arr) { return arr.indexOf(n) === i; });
+    var missing = days.reduce(function (a, dd) { return a.concat((window.SAPS_UNPLACED || {})[dd] || []); }, []).filter(function (n, i, arr) { return arr.indexOf(n) === i; });
     var note = '';
     if (missing.length) {
       note = '<em>' + (Object.keys(GEO).length ? 'Not on the map yet: ' + esc(missing.join(', ')) :
         'Venue locations haven\'t been looked up yet') + '</em>';
     }
     var div = L.DomUtil.create('div', 'title');
-    div.innerHTML = '<b>Shows today</b><span>' + esc(nice) + (shows ? ' &middot; ' + shows + (shows === 1 ? ' show' : ' shows') : '') + '</span>' +
-      (shows || missing.length ? '' : '<em>No shows on the map today' + (allAgesOnly ? ' at all-ages venues' : '') + '</em>') + note;
+    div.innerHTML = '<b>' + esc(heading) + '</b><span>' + esc(nice) + (shows ? ' &middot; ' + shows + (shows === 1 ? ' show' : ' shows') : '') + '</span>' +
+      (shows || missing.length ? '' : '<em>No shows on the map ' + (days.length > 1 ? 'for these days' : 'today') + (allAgesOnly ? ' at all-ages venues' : '') + '</em>') + note;
     L.DomEvent.disableClickPropagation(div);
     return div;
   };
@@ -143,7 +159,7 @@
     var full = L.control({ position: 'topright' });
     full.onAdd = function () {
       var a = L.DomUtil.create('a', 'full');
-      a.href = 'map.html' + (params.get('date') ? '?date=' + params.get('date') : '');
+      a.href = 'map.html' + location.search.replace(/([?&])(embed|app)=1&?/g, '$1').replace(/[?&]$/, '');
       a.target = '_blank';
       a.title = 'Open the map full screen';
       a.innerHTML = '&#x26F6;';
