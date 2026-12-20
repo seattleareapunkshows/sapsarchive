@@ -13,40 +13,41 @@ html.saps-web body,html.saps-web body *:not(svg):not(path){font-family:var(--sap
 html.saps-web body>*{border-color:var(--saps-accent)!important}
 html.saps-web a{color:var(--saps-accent)}
 
-html.saps-web body>h1,html.saps-web body>.saps-links,html.saps-web body>.Donate,html.saps-web body>.Home,html.saps-web body>.Tickets,html.saps-web body>.saps-follow,html.saps-web header .Tickets{display:none!important}
+html.saps-web body>h1,html.saps-web body>.saps-links,html.saps-web body>.Donate,
+html.saps-web body>.Home,html.saps-web body>.Tickets,html.saps-web body>.saps-follow,html.saps-web header .Tickets{display:none!important}
 
-html.saps-web .saps-bar{position:fixed!important;top:0;left:0;right:0;z-index:9000!important;height:64px;margin:0!important;padding:0 8px!important;
+.saps-bar{position:fixed!important;top:0;left:0;right:0;z-index:9000!important;height:64px;margin:0!important;padding:0 8px!important;
   display:flex;align-items:center;gap:6px;background:#000!important;border:0!important;border-bottom:3px solid var(--saps-accent)!important;box-sizing:border-box}
-html.saps-web .saps-bar .saps-burger{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;cursor:pointer;border-radius:8px}
-html.saps-web .saps-bar .saps-burger svg{width:30px;height:30px;fill:currentColor}
-html.saps-web .saps-bar .saps-burger:hover{background:#1a1a1a}
-html.saps-web .saps-bar .saps-title{color:#fff;font-size:clamp(16px,4.4vw,28px);font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.saps-bar .saps-burger{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;cursor:pointer;border-radius:8px}
+.saps-bar .saps-burger svg{width:30px;height:30px;fill:currentColor}
+.saps-bar .saps-burger:hover{background:#1a1a1a}
+.saps-bar .saps-title{color:#fff;font-size:clamp(16px,4.4vw,28px);font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
 
-html.saps-web .saps-shade{position:fixed!important;inset:0;z-index:9100!important;margin:0!important;padding:0!important;border:0!important;background:rgba(0,0,0,.88)!important;display:none}
-html.saps-web .saps-shade.open{display:block}
-html.saps-web .saps-drawer{position:fixed!important;top:0;left:0;bottom:0;z-index:9200!important;width:290px;max-width:85vw;margin:0!important;padding:0!important;
+.saps-shade{position:fixed!important;inset:0;z-index:9100!important;margin:0!important;padding:0!important;border:0!important;background:rgba(0,0,0,.88)!important;display:none}
+.saps-shade.open{display:block}
+.saps-drawer{position:fixed!important;top:0;left:0;bottom:0;z-index:9200!important;width:290px;max-width:85vw;margin:0!important;padding:0!important;
   border:0!important;border-right:3px solid var(--saps-accent)!important;background:#000!important;transform:translateX(-105%);transition:transform .2s;
   overflow-y:auto;display:flex;flex-direction:column;box-sizing:border-box}
-html.saps-web .saps-drawer.open{transform:none}
-html.saps-web .saps-drawer .saps-dtitle{padding:18px 20px 8px;color:var(--saps-accent);font-size:26px;font-weight:bold;line-height:1.05;text-transform:uppercase}
-html.saps-web .saps-drawer .saps-dbar{height:3px;margin:0 20px 8px;background:var(--saps-accent)}
-html.saps-web .saps-drawer a.saps-item,html.saps-web .saps-drawer button.saps-item{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:42px;padding:6px 20px;
+.saps-drawer.open{transform:none}
+.saps-drawer .saps-dtitle{padding:18px 20px 8px;color:var(--saps-accent);font-size:26px;font-weight:bold;line-height:1.05;text-transform:uppercase}
+.saps-drawer .saps-dbar{height:3px;margin:0 20px 8px;background:var(--saps-accent)}
+.saps-drawer a.saps-item,.saps-drawer button.saps-item{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:42px;padding:6px 20px;
   background:none;border:0;color:#fff;font-size:17px;font-weight:bold;text-align:left;text-decoration:none;cursor:pointer}
-html.saps-web .saps-drawer .saps-item svg{width:22px;height:22px;fill:var(--saps-accent);flex:none}
-html.saps-web .saps-drawer .saps-item:hover,html.saps-web .saps-drawer .saps-item.current{background:#1d1d1d}
-html.saps-web .saps-drawer .saps-sep{height:1px;margin:6px 0;background:#2a2a2a}
-html.saps-web .saps-drawer .saps-count{margin-left:auto;color:#aaa;font-size:14px}
-html.saps-web .saps-drawer .saps-logo{margin:auto 24px 18px;padding-top:10px;text-align:center}
-html.saps-web .saps-drawer .saps-logo img{max-width:100%;max-height:170px}
+.saps-drawer .saps-item svg{width:22px;height:22px;fill:var(--saps-accent);flex:none}
+.saps-drawer .saps-item:hover,.saps-drawer .saps-item.current{background:#1d1d1d}
+.saps-drawer .saps-sep{height:1px;margin:6px 0;background:#2a2a2a}
+.saps-drawer .saps-count{margin-left:auto;color:#aaa;font-size:14px}
+.saps-drawer .saps-logo{margin:auto 24px 18px;padding-top:10px;text-align:center}
+.saps-drawer .saps-logo img{max-width:100%;max-height:170px}
 
 html.saps-web .saps-hidden{display:none!important}
-html.saps-web .saps-panel{width:min(92%,900px);margin:20px auto!important;box-sizing:border-box}
-html.saps-web .saps-panel h2{margin:0 0 12px;font-size:30px;color:#fff}
-html.saps-web .saps-panel h3{margin:18px 0 6px;font-size:22px;color:var(--saps-accent)}
+.saps-panel{width:min(92%,900px);margin:20px auto!important;box-sizing:border-box}
+.saps-panel h2{margin:0 0 12px;font-size:30px;color:#fff}
+.saps-panel h3{margin:18px 0 6px;font-size:22px;color:var(--saps-accent)}
 
 html.saps-web #flyerWall{width:92%!important;box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important}
 html.saps-web .controls{display:flex;justify-content:center}
-html.saps-web #monthFilter,html.saps-web .saps-select{-webkit-appearance:none;appearance:none;cursor:pointer;font-size:22px!important;min-height:52px;min-width:260px;
+html.saps-web #monthFilter,.saps-select{-webkit-appearance:none;appearance:none;cursor:pointer;font-size:22px!important;min-height:52px;min-width:260px;
   padding:8px 48px 8px 18px!important;color:#fff!important;background-color:#000!important;border:3px solid var(--saps-accent)!important;border-radius:12px!important;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M7 10l5 5 5-5z'/></svg>")!important;
   background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:30px!important}
@@ -56,44 +57,44 @@ html.saps-web .nav button{min-width:52px;min-height:52px;margin:0!important;padd
 html.saps-web .nav button.saps-current{background:var(--saps-accent);color:#000}
 html.saps-web .counter{font-size:22px}
 
-html.saps-web .saps-actions{display:flex;gap:10px;padding:0 12px 12px;background:#000}
-html.saps-web .saps-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;background:transparent;color:#fff;
+.saps-actions{display:flex;gap:10px;padding:0 12px 12px;background:#000}
+.saps-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;background:transparent;color:#fff;
   border:2px solid var(--saps-accent);border-radius:10px;padding:6px 10px;cursor:pointer;text-decoration:none}
-html.saps-web .saps-btn svg{width:26px;height:26px;fill:currentColor;flex:none}
-html.saps-web .saps-btn,html.saps-web .saps-btn:visited{color:#fff!important}
-html.saps-web .saps-btn:hover{background:#1a1a1a}
-html.saps-web .saps-btn.on{background:var(--saps-accent);color:#000!important}
+.saps-btn svg{width:26px;height:26px;fill:currentColor;flex:none}
+.saps-btn,.saps-btn:visited{color:#fff!important}
+.saps-btn:hover{background:#1a1a1a}
+.saps-btn.on{background:var(--saps-accent);color:#000!important}
 
 html.saps-web #viewer{background:rgba(0,0,0,.94)!important;flex-direction:column;gap:14px;position:fixed!important;top:0;left:0;margin:0!important;padding:0!important;border:0!important;box-sizing:border-box!important;z-index:9500!important}
 html.saps-web #viewer img{max-height:74%!important}
 html.saps-web #viewer .saps-actions{width:min(92%,560px);padding:0;background:transparent}
-html.saps-web .saps-venue{color:#fff;text-align:center;padding:0 12px 10px;background:#000}
-html.saps-web #viewer .saps-venue{background:transparent;padding:0}
-html.saps-web .saps-venue-name{font-size:20px;font-weight:bold}
-html.saps-web .saps-addr{display:inline-block;padding:4px 2px;font-size:17px;color:var(--saps-accent)!important;text-decoration:underline}
-html.saps-web .saps-addr.saps-secret{color:#aaa!important;text-decoration:none}
+.saps-venue{color:#fff;text-align:center;padding:0 12px 10px;background:#000}
+#viewer .saps-venue{background:transparent;padding:0}
+.saps-venue-name{font-size:20px;font-weight:bold}
+.saps-addr{display:inline-block;padding:4px 2px;font-size:17px;color:var(--saps-accent)!important;text-decoration:underline}
+.saps-addr.saps-secret{color:#aaa!important;text-decoration:none}
 
-html.saps-web .saps-vpick{display:flex;justify-content:center;margin:0 0 14px}
-html.saps-web .saps-city{margin:22px 0 6px;font-size:34px;color:#fff;border-bottom:3px solid var(--saps-accent);padding-bottom:4px;text-align:center}
-html.saps-web .saps-vhead{margin:18px 0 6px;text-align:center}
-html.saps-web .saps-vname{font-size:22px;font-weight:bold;color:#fff}
-html.saps-web .saps-vname small{color:#aaa;font-size:16px;font-weight:normal}
-html.saps-web .saps-vtag{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--saps-accent);border-radius:20px;font-size:13px;color:var(--saps-accent);vertical-align:middle}
-html.saps-web .saps-vlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:2px 0 8px}
-html.saps-web .saps-vlinks a{color:var(--saps-link)!important;font-weight:bold;text-decoration:underline;font-size:17px}
-html.saps-web .saps-map{width:100%;height:280px;border:2px solid var(--saps-accent);margin:6px 0 10px;box-sizing:border-box;background:#111}
-html.saps-web .saps-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-html.saps-web .saps-thumb{background:#111;border:1px solid #333;cursor:pointer}
-html.saps-web .saps-thumb img{width:100%;height:auto;display:block}
-html.saps-web .saps-thumb div{text-align:center;font-size:14px;padding:6px 4px;color:#fff}
-html.saps-web .saps-empty{color:#aaa;font-size:18px;text-align:center;padding:30px 0}
+.saps-vpick{display:flex;justify-content:center;margin:0 0 14px}
+.saps-city{margin:22px 0 6px;font-size:34px;color:#fff;border-bottom:3px solid var(--saps-accent);padding-bottom:4px;text-align:center}
+.saps-vhead{margin:18px 0 6px;text-align:center}
+.saps-vname{font-size:22px;font-weight:bold;color:#fff}
+.saps-vname small{color:#aaa;font-size:16px;font-weight:normal}
+.saps-vtag{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--saps-accent);border-radius:20px;font-size:13px;color:var(--saps-accent);vertical-align:middle}
+.saps-vlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:2px 0 8px}
+.saps-vlinks a{color:var(--saps-link)!important;font-weight:bold;text-decoration:underline;font-size:17px}
+.saps-map{width:100%;height:280px;border:2px solid var(--saps-accent);margin:6px 0 10px;box-sizing:border-box;background:#111}
+.saps-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.saps-thumb{background:#111;border:1px solid #333;cursor:pointer}
+.saps-thumb img{width:100%;height:auto;display:block}
+.saps-thumb div{text-align:center;font-size:14px;padding:6px 4px;color:#fff}
+.saps-empty{color:#aaa;font-size:18px;text-align:center;padding:30px 0}
 
-html.saps-web .saps-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #222;color:#fff;font-size:18px}
-html.saps-web .saps-row small{display:block;color:#aaa;font-size:14px;margin-top:2px}
-html.saps-web .saps-row input[type=checkbox]{width:26px;height:26px;accent-color:var(--saps-accent);cursor:pointer}
-html.saps-web .saps-row .saps-select{min-width:170px;font-size:18px!important;min-height:44px}
-html.saps-web .saps-button{display:inline-block;padding:10px 18px;border:3px solid var(--saps-accent);border-radius:12px;color:#fff!important;background:#000;font-size:18px;text-decoration:none;cursor:pointer}
-html.saps-web .saps-button:hover{background:var(--saps-accent);color:#000!important}
+.saps-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #222;color:#fff;font-size:18px}
+.saps-row small{display:block;color:#aaa;font-size:14px;margin-top:2px}
+.saps-row input[type=checkbox]{width:26px;height:26px;accent-color:var(--saps-accent);cursor:pointer}
+.saps-row .saps-select{min-width:170px;font-size:18px!important;min-height:44px}
+.saps-button{display:inline-block;padding:10px 18px;border:3px solid var(--saps-accent);border-radius:12px;color:#fff!important;background:#000;font-size:18px;text-decoration:none;cursor:pointer}
+.saps-button:hover{background:var(--saps-accent);color:#000!important}
 
 html.saps-web .month{max-width:900px!important;margin:20px auto!important}
 html.saps-web #monthSelect{-webkit-appearance:none;appearance:none;font-size:22px!important;min-height:52px;min-width:260px;padding:8px 48px 8px 18px!important;
@@ -105,14 +106,14 @@ html.saps-web #modal{z-index:9400!important;margin:0!important;padding:0!importa
 html.saps-web #carousel{flex-direction:column!important;align-items:center;gap:30px!important;padding:80px 16px 60px!important}
 html.saps-web #carousel .slide{width:min(100%,700px)}
 html.saps-web #carousel .slide img{max-width:100%!important;max-height:none!important;width:100%}
-html.saps-web .saps-close{position:fixed;top:8px;right:10px;z-index:9600;width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html.saps-web .saps-close:hover{background:rgba(255,255,255,.12)}
-html.saps-web .saps-close svg{width:30px;height:30px;display:block}
-html.saps-web .saps-close svg path{fill:none!important}
+.saps-close{position:fixed;top:8px;right:10px;z-index:9600;width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.saps-close:hover{background:rgba(255,255,255,.12)}
+.saps-close svg{width:30px;height:30px;display:block}
+.saps-close svg path{fill:none!important}
 
 @media (max-width:600px){
   html.saps-web body>*:not(.saps-bar):not(.saps-drawer):not(.saps-shade){margin:12px 8px!important;padding:10px!important}
-  html.saps-web .saps-city{font-size:28px}
+  .saps-city{font-size:28px}
 }
 html.saps-web .saps-follow-row{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0}
 html.saps-web .saps-follow-row .saps-button{flex:1 1 120px;text-align:center}
@@ -121,9 +122,9 @@ html.saps-web .saps-donate svg{width:20px;height:20px;fill:currentColor}
 html.saps-web .saps-vtag.saps-aa{color:#3ee05a!important;border-color:#3ee05a!important}
 html.saps-web .saps-vtag.saps-some{color:#ffd21f!important;border-color:#ffd21f!important}
 html.saps-web .saps-vtag.saps-21{color:#ff4040!important;border-color:#ff4040!important}
-html.saps-web #sapsVenues.saps-panel{width:min(94%,1600px)}
-html.saps-web #sapsVenues .saps-thumbs{grid-template-columns:repeat(auto-fit,minmax(200px,440px));justify-content:center}
-html.saps-web #sapsVenues .saps-map{height:340px}
+#sapsVenues.saps-panel{width:min(94%,1600px)}
+#sapsVenues .saps-thumbs{grid-template-columns:repeat(auto-fit,minmax(200px,440px));justify-content:center}
+#sapsVenues .saps-map{height:340px}
 @media (max-width:700px){
   html.saps-web #flyerWall{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:8px!important;width:100%!important}
   html.saps-web #flyerWall .flyer{margin:0!important;padding:0!important;min-width:0}
@@ -142,7 +143,7 @@ html.saps-web .saps-addr,html.saps-web .saps-addr *{font-family:'SAPS Typewriter
 @media (hover:hover) and (pointer:fine){
   html.saps-web .saps-dl,html.saps-web .saps-share{display:none!important}
 }
-html.saps-web .saps-btn.saps-ticket{flex:2;font-family:'SAPS Typewriter','Courier New',monospace!important;font-weight:bold;font-size:15px;letter-spacing:1px!important;color:#fff!important;text-decoration:none}
+.saps-btn.saps-ticket{flex:2;font-family:'SAPS Typewriter','Courier New',monospace!important;font-weight:bold;font-size:15px;letter-spacing:1px!important;color:#fff!important;text-decoration:none}
 @media (max-width:700px){
   html.saps-web #flyerWall .saps-btn.saps-ticket{font-size:10px;letter-spacing:0!important;flex:2.6}
 }
@@ -155,4 +156,3 @@ html.saps-web .saps-btn.saps-ticket{flex:1!important}
 }
 html.saps-web a.ticket,html.saps-web a.ticket:visited,html.saps-web a.ticket:hover{color:#fff!important}
 html.saps-web .saps-vnav{margin:14px 0}
-html.saps-web .saps-aa-note{text-align:center;color:#fff;background:rgba(0,0,0,.75);padding:8px 12px;margin:10px auto;max-width:900px;font-size:15px}
