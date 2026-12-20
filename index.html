@@ -1,139 +1,42 @@
-
 <!DOCTYPE html>
 <html>
-
 <head>
-
 <meta charset="UTF-8">
-
 <title>SEATTLE AREA PUNK SHOWS</title>
-
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="manifest" href="site.webmanifest">
-
-
 <style>
-
-body {
-background:#000;
-color:#fff;
-font-family:Segoe UI,Arial;
-margin:0;
-padding:0;
-display:flex;
-flex-direction:column;
-align-items:center;
-}
-
-h1 {
-padding:40px 20px;
-border-bottom:1px solid #333;
-width:100%;
-text-align:center;
-}
-
-.counter {
-margin-top:20px;
-font-size:22px;
-font-weight:bold;
-text-align:center;
-}
-
-.controls {
-margin:20px;
-text-align:center;
-}
-
-select {
-padding:10px;
-font-size:16px;
-}
-
-.nav {
-margin:20px;
-}
-
-.nav button {
-margin:5px;
-padding:8px 12px;
-font-size:16px;
-cursor:pointer;
-}
-
-.wall {
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:30px;
-padding:20px;
-width:95%;
-max-width:2000px;
-}
-
-.flyer {
-display:flex;
-flex-direction:column;
-background:#111;
-border:1px solid #444;
-max-width:950px;
-margin:0 auto;
-width:100%;
-cursor:pointer;
-}
-
-.flyer img {
-width:100%;
-height:auto;
-}
-
-.caption {
-font-size:24px;
-text-align:center;
-padding:15px;
-background:#000;
-font-weight:bold;
-}
-
-#viewer {
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,0.9);
-display:none;
-justify-content:center;
-align-items:center;
-z-index:9999;
-}
-
-#viewer img {
-max-width:95%;
-max-height:95%;
-box-shadow:0 0 30px black;
-}
-
+body { background:#000; color:#fff; font-family:Segoe UI,Arial; margin:0; padding:0; display:flex; flex-direction:column; align-items:center; }
+h1 { padding:40px 20px; border-bottom:1px solid #333; width:100%; text-align:center; }
+.counter { margin-top:20px; font-size:22px; font-weight:bold; text-align:center; }
+.controls { margin:20px; text-align:center; }
+select { padding:10px; font-size:16px; }
+.nav { margin:20px; }
+.nav button { margin:5px; padding:8px 12px; font-size:16px; cursor:pointer; }
+.wall { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:30px; padding:20px; width:95%; max-width:2000px; }
+.flyer { display:flex; flex-direction:column; background:#111; border:1px solid #444; max-width:950px; margin:0 auto; width:100%; cursor:pointer; }
+.flyer img { width:100%; height:auto; }
+.caption { font-size:24px; text-align:center; padding:15px; background:#000; font-weight:bold; }
+#viewer { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:none; justify-content:center; align-items:center; z-index:9999; }
+#viewer img { max-width:95%; max-height:95%; box-shadow:0 0 30px black; }
 </style>
-
 
 <style id="punk-style">
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&display=swap');
-
 body {
     background-image: url('leopard.jpg');
     background-repeat: no-repeat;
-    background-size: cover; /* Scales to fill the screen */
-    background-position: center; /* Centers the image */
-    background-attachment: fixed; /* Keeps image static while scrolling */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     color: #ffffff;
     font-family: 'Special Elite', 'Courier New', monospace;
     margin: 0;
     padding: 0;
     position: relative;
 }
-
-/* Overlay to break up pattern + improve readability */
 body::before {
     content: "";
     position: fixed;
@@ -143,8 +46,6 @@ body::before {
     pointer-events: none;
     z-index: 0;
 }
-
-/* Make sure content sits above overlay */
 body > * {
     position: relative;
     z-index: 1;
@@ -153,24 +54,17 @@ body > * {
     padding: 15px;
     border: 2px dashed #ff2e63;
 }
-
-/* Headings = bold punk flyer feel */
 h1, h2, h3 {
     font-family: 'Bebas Neue', Impact, sans-serif;
     letter-spacing: 2px;
 }
-
-/* Links */
 a {
     color: #ff2e63;
     text-decoration: none;
 }
-
 a:hover {
     color: #08f7fe;
 }
-
-/* Images */
 img {
     max-width: 100%;
     height: auto;
@@ -178,24 +72,14 @@ img {
 }
 </style>
 
+<script>(function(){if(window.SAPSApp)return;var r=document.documentElement;r.classList.add('saps-web','saps-loading');try{var t=localStorage.getItem('saps.theme'),f=localStorage.getItem('saps.font');if(t)r.setAttribute('data-theme',t);if(f)r.setAttribute('data-font',f);}catch(e){}if(!document.querySelector('meta[name=viewport]')){var m=document.createElement('meta');m.name='viewport';m.content='width=device-width, initial-scale=1';document.head.appendChild(m);}setTimeout(function(){r.classList.remove('saps-loading');},3000);})();</script>
+<link rel="stylesheet" href="web/saps.css?v=4198221a">
+<link rel="alternate" type="application/rss+xml" title="Seattle Area Punk Shows" href="feed.xml">
 </head>
-
 <body>
-
 <h1>Seattle Area Punk Shows </h1>
-
-
-
-
-
-
-
-
-
-
 <div class="controls">
 <select id="monthFilter">
-
 <option value="0">All Months</option>
 <option value="1">January</option>
 <option value="2">February</option>
@@ -209,30 +93,24 @@ img {
 <option value="10">October</option>
 <option value="11">November</option>
 <option value="12">December</option>
-
 </select>
-
 </div>
 <div class="counter" id="counter">
- 134 upcoming events listed.
+ 129 upcoming events listed.
 </div>
-
 <div class="nav" id="topNav"></div>
-
-<div style="display: flex; justify-content: center; gap: 40px; margin-top: 20px; font-size: 20px;">
-    <a href="https://www.seattleareapunkshows.org/presales.html" style="color:#00ff04; font-weight:bold; text-decoration:none;">Pre-Sales</a> // 
-    <a href="mailto:seattleareapunkshows@gmail.com"> Contact or Submit Flyer</a> // 
+<div class="saps-links" style="display: flex; justify-content: center; gap: 40px; margin-top: 20px; font-size: 20px;">
+    <a href="https://www.seattleareapunkshows.org/presales.html" style="color:#00ff04; font-weight:bold; text-decoration:none;">Pre-Sales</a> //
+    <a href="mailto:seattleareapunkshows@gmail.com"> Contact or Submit Flyer</a> //
     <a href="https://www.seattleareapunkshows.org/calendar.html" style="color:#00ff04; font-weight:bold; text-decoration:none;"> Switch to Calendar View </a>
 </div>
 
-<div style="display: flex; justify-content: center; gap: 40px; margin-top: 20px; font-size: 20px;">
-  Also Available On:  <a href="https://www.instagram.com/seattleareapunkshowsss" style="color:#00ff04; font-weight:bold; text-decoration:none;">Instagram</a>  //  
-    <a href="https://bsky.app/profile/sapspresents.bsky.social" style="color:#00ff04; font-weight:bold; text-decoration:none;"> Bluesky </a> // 
+<div class="saps-links" style="display: flex; justify-content: center; gap: 40px; margin-top: 20px; font-size: 20px;">
+  Also Available On:  <a href="https://www.instagram.com/seattleareapunkshowsss" style="color:#00ff04; font-weight:bold; text-decoration:none;">Instagram</a>  //
+    <a href="https://bsky.app/profile/sapspresents.bsky.social" style="color:#00ff04; font-weight:bold; text-decoration:none;"> Bluesky </a> //
     <a href="https://www.Tumblr.com/seattleareapunkshows" style="color:#00ff04; font-weight:bold; text-decoration:none;"> Tumblr </a>
 </div>
-
 <div class="wall" id="flyerWall">
-
 
 <div class="flyer" data-month="12">
 <img src="images/12.19.26 At Basecamp.jpg" loading="lazy" onclick="openViewer('images/12.19.26 At Basecamp.jpg')">
@@ -445,11 +323,6 @@ img {
 </div>
 
 <div class="flyer" data-month="1">
-<img src="images/01.09.27 At Vera Project.jpg" loading="lazy" onclick="openViewer('images/01.09.27 At Vera Project.jpg')">
-<div class="caption">January 9th, 2027</div>
-</div>
-
-<div class="flyer" data-month="1">
 <img src="images/01.09.27 at Belltown Yacht Club.jpg" loading="lazy" onclick="openViewer('images/01.09.27 at Belltown Yacht Club.jpg')">
 <div class="caption">January 9th, 2027</div>
 </div>
@@ -610,22 +483,12 @@ img {
 </div>
 
 <div class="flyer" data-month="1">
-<img src="images/01.30.27 at Black Lodge.jpg" loading="lazy" onclick="openViewer('images/01.30.27 at Black Lodge.jpg')">
-<div class="caption">January 30th, 2027</div>
-</div>
-
-<div class="flyer" data-month="1">
 <img src="images/01.30.27 at Funhouse.jpg" loading="lazy" onclick="openViewer('images/01.30.27 at Funhouse.jpg')">
 <div class="caption">January 30th, 2027</div>
 </div>
 
 <div class="flyer" data-month="1">
 <img src="images/01.30.27 at Vera Project.jpg" loading="lazy" onclick="openViewer('images/01.30.27 at Vera Project.jpg')">
-<div class="caption">January 30th, 2027</div>
-</div>
-
-<div class="flyer" data-month="1">
-<img src="images/01.30.27 at central saloon.jpg" loading="lazy" onclick="openViewer('images/01.30.27 at central saloon.jpg')">
 <div class="caption">January 30th, 2027</div>
 </div>
 
@@ -671,11 +534,6 @@ img {
 
 <div class="flyer" data-month="2">
 <img src="images/02.06.27 at Tracyton Movie House.jpg" loading="lazy" onclick="openViewer('images/02.06.27 at Tracyton Movie House.jpg')">
-<div class="caption">February 6th, 2027</div>
-</div>
-
-<div class="flyer" data-month="2">
-<img src="images/02.06.27 at Vera Project.jpg" loading="lazy" onclick="openViewer('images/02.06.27 at Vera Project.jpg')">
 <div class="caption">February 6th, 2027</div>
 </div>
 
@@ -865,11 +723,6 @@ img {
 </div>
 
 <div class="flyer" data-month="5">
-<img src="images/05.07.27 at Neumos.jpg" loading="lazy" onclick="openViewer('images/05.07.27 at Neumos.jpg')">
-<div class="caption">May 7th, 2027</div>
-</div>
-
-<div class="flyer" data-month="5">
 <img src="images/05.08.27 at The Vera Project.jpg" loading="lazy" onclick="openViewer('images/05.08.27 at The Vera Project.jpg')">
 <div class="caption">May 8th, 2027</div>
 </div>
@@ -904,105 +757,57 @@ img {
 <div class="caption">September 14th, 2027</div>
 </div>
 
-
 </div>
-
 <div class="nav" id="bottomNav"></div>
-
 <div id="viewer" onclick="closeViewer()">
 <img id="viewerImg">
 </div>
-
 <script>
-
 const perPage = 30
-const totalEvents = 134
-
+const totalEvents = 129
 let flyers = Array.from(document.querySelectorAll(".flyer"))
 let filtered = flyers
 let currentPage = 1
-
 function updateCounter(){
-document.getElementById("counter").innerText =
-"There are " + filtered.length + " upcoming gigs."
+document.getElementById("counter").innerText = "There are " + filtered.length + " upcoming gigs."
 }
-
 function applyFilter(){
-
 let m = parseInt(document.getElementById("monthFilter").value)
-
-if(m === 0){
-filtered = flyers
-}
-else{
-filtered = flyers.filter(f => parseInt(f.dataset.month) === m)
-}
-
+if(m === 0){ filtered = flyers }
+else{ filtered = flyers.filter(f => parseInt(f.dataset.month) === m) }
 currentPage = 1
-
 updateCounter()
 render()
-
 }
-
 document.getElementById("monthFilter").addEventListener("change",applyFilter)
-
 function render(){
-
 flyers.forEach(f=>f.style.display="none")
-
 let start = (currentPage-1)*perPage
 let end = start+perPage
-
 filtered.slice(start,end).forEach(f=>f.style.display="flex")
-
 buildNav()
-
 }
-
 function buildNav(){
-
 let pages = Math.ceil(filtered.length/perPage)
-
 let navHTML=""
-
-for(let i=1;i<=pages;i++){
-
-navHTML+=`<button onclick="goPage(${i})">${i}</button>`
-
-}
-
+for(let i=1;i<=pages;i++){ navHTML+=`<button onclick="goPage(${i})">${i}</button>` }
 document.getElementById("topNav").innerHTML=navHTML
 document.getElementById("bottomNav").innerHTML=navHTML
-
 }
-
-function goPage(p){
-currentPage=p
-render()
-}
-
+function goPage(p){ currentPage=p; render() }
 function openViewer(src){
 document.getElementById("viewerImg").src=src
 document.getElementById("viewer").style.display="flex"
 }
-
-function closeViewer(){
-document.getElementById("viewer").style.display="none"
-}
-
-document.addEventListener("keydown",function(e){
-if(e.key==="Escape") closeViewer()
-})
-
+function closeViewer(){ document.getElementById("viewer").style.display="none" }
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeViewer() })
 updateCounter()
 render()
-
 </script>
-
 <div class="Donate" style="margin-top:2px; text-align:center; font-size:20px;">
 Like the Site? <a href="https://www.paypal.me/electricblizzard" style="color:#00ff04; text-decoration:Bold;">Buy Me A Beer</a>
 </div>
-
+<script src="web/venues.js?v=d54f5ae1"></script>
+<script src="web/saps.js?v=79991ada"></script>
 </body>
 </html>
