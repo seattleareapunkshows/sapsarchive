@@ -53,6 +53,20 @@
   var bookmarks = {};
   try { (JSON.parse(get('bookmarks', '[]')) || []).forEach(function (f) { bookmarks[f] = true; }); } catch (e) {}
   function saveBookmarks() { set('bookmarks', JSON.stringify(Object.keys(bookmarks))); }
+  function todayKey() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  }
+  function isPast(file) {
+    var m = /^(\d{2})\.(\d{2})\.(\d{2})/.exec(String(file || ''));
+    return !!m && ('20' + m[3] + '-' + m[1] + '-' + m[2]) < todayKey();
+  }
+  (function () {
+    var site = window.SAPS_POSTED, known = site && Object.keys(site).length;
+    var gone = Object.keys(bookmarks).filter(function (f) { return isPast(f) || (known && !site[f]); });
+    gone.forEach(function (f) { delete bookmarks[f]; });
+    if (gone.length) saveBookmarks();
+  })();
 
   function theme() { var t = get('theme', 'green'); return THEMES[t] ? t : 'green'; }
   function font() { var f = get('font', 'crass'); return FONTS[f] ? f : 'crass'; }
@@ -270,7 +284,8 @@
   drawer.addEventListener('click', function (e) { if (e.target.closest('a')) openMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMenu(false); });
   function updateMenuCount() {
-    var n = Object.keys(bookmarks).length, c = drawer.querySelector('.saps-count');
+    var n = Object.keys(bookmarks).filter(function (f) { return !isPast(f) && (!allAgesOnly() || allAgesOk(f)); }).length;
+    var c = drawer.querySelector('.saps-count');
     if (c) c.textContent = n ? String(n) : '';
   }
   function markMenu() {
@@ -415,6 +430,12 @@
     var ALL;
     try { ALL = flyers.slice(); } catch (e) { ALL = Array.prototype.slice.call(document.querySelectorAll('.flyer')); }
     window.__sapsAll = ALL;
+    (function () {
+      var onSite = {};
+      ALL.forEach(function (f) { var i = imgOf(f); if (i) onSite[fileOfSrc(srcOf(i))] = true; });
+      var gone = Object.keys(bookmarks).filter(function (f) { return !onSite[f]; });
+      if (gone.length && ALL.length) { gone.forEach(function (f) { delete bookmarks[f]; }); saveBookmarks(); updateMenuCount(); }
+    })();
     var wallParts = ['controls', 'counter', 'topNav', 'flyerWall', 'bottomNav'].map(function (id) {
       return document.getElementById(id) || document.querySelector('.' + id);
     }).filter(Boolean);
@@ -720,7 +741,7 @@
       });
       settingsPanel.querySelector('#sapsWallIcons').addEventListener('change', function (e) { set('wallIcons', e.target.checked ? '1' : '0'); applyLook(); });
       settingsPanel.querySelector('#sapsWallDates').addEventListener('change', function (e) { set('wallDates', e.target.checked ? '1' : '0'); applyLook(); });
-      settingsPanel.querySelector('#sapsAllAges').addEventListener('change', function (e) { set('allAges', e.target.checked ? '1' : '0'); refreshBase(); });
+      settingsPanel.querySelector('#sapsAllAges').addEventListener('change', function (e) { set('allAges', e.target.checked ? '1' : '0'); refreshBase(); updateMenuCount(); });
     }
 
     function showView() {
