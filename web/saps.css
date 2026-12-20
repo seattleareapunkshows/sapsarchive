@@ -163,3 +163,4 @@ html.saps-web.saps-noicons #flyerWall .saps-actions{display:none!important}
 html.saps-web.saps-nodates #flyerWall .caption{display:none!important}
 html.saps-web #viewer .saps-vdate{font-weight:bold;margin-bottom:2px}
 html.saps-web .saps-wallmap{box-sizing:border-box;width:min(1180px,calc(100% - 24px));max-width:none;margin:6px auto 18px;align-self:center;flex:none}
+@media (max-width:700px){html.saps-web .saps-wallmap{width:75%}}
