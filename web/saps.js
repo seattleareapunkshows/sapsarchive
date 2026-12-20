@@ -282,15 +282,7 @@
     b.addEventListener('click', function (e) { e.stopPropagation(); });
     viewer.appendChild(b);
   }
-  var viewerCtx = null;
-  document.addEventListener('click', function (e) {
-    var img = e.target && e.target.closest ? e.target.closest('img') : null;
-    if (!img || (viewer && viewer.contains(img))) return;
-    var box = img.closest('.saps-thumbs');
-    viewerCtx = box ? [].map.call(box.querySelectorAll('img'), function (i) { return fileOfSrc(srcOf(i)); }) : null;
-  }, true);
   function viewerList(cur) {
-    if (viewerCtx && viewerCtx.indexOf(cur) >= 0) return viewerCtx;
     var lists = [];
     try { if (Array.isArray(filtered)) lists.push(filtered.map(function (f) { var i = imgOf(f); return i ? fileOfSrc(srcOf(i)) : ''; })); } catch (e) {}
     lists.push([].map.call(document.querySelectorAll('#sapsVenues .saps-thumb img'), function (i) { return fileOfSrc(srcOf(i)); }));
@@ -333,54 +325,7 @@
   }
 
   if (page === 'index') setupIndex();
-  if (page === 'calendar') { filterCalendarAllAges(); setupCalendar(); }
-  if (page === 'presales') filterPresalesAllAges();
-
-  function filterCalendarAllAges() {
-    if (!allAgesOnly() || typeof EVENTS === 'undefined' || !EVENTS) return;
-    Object.keys(EVENTS).forEach(function (d) {
-      EVENTS[d] = (EVENTS[d] || []).filter(function (it) { return it && it.img && allAgesOk(fileOfSrc(it.img)); });
-    });
-    [].forEach.call(document.querySelectorAll('.day[onclick]'), function (cell) {
-      var m = /openDay\('([^']+)'\)/.exec(cell.getAttribute('onclick') || '');
-      var count = cell.querySelector('.count');
-      if (!m || !count) return;
-      var n = (EVENTS[m[1]] || []).length;
-      if (n) { count.textContent = String(n); return; }
-      count.parentNode.removeChild(count);
-      cell.classList.remove('has-events');
-      if (!cell.classList.contains('today')) cell.classList.add('future-no-events');
-    });
-    addAllAgesNote(document.querySelector('.month') || document.body.firstElementChild);
-  }
-
-  function filterPresalesAllAges() {
-    if (!allAgesOnly()) return;
-    var cards = document.querySelectorAll('.card'), left = 0;
-    [].forEach.call(cards, function (card) {
-      var img = card.querySelector('img'), link = card.querySelector('a.ticket');
-      if (img && cardAllAges(fileOfSrc(srcOf(img)), link ? link.getAttribute('href') : '')) left++;
-      else card.parentNode.removeChild(card);
-    });
-    if (left) return;
-    var note = addAllAgesNote(document.querySelector('.content') || document.querySelector('header'));
-    if (note) note.textContent = 'No all-ages pre-sales right now. Turn off "all-ages venues only" in Settings to see every pre-sale.';
-  }
-
-  function cardAllAges(file, url) {
-    if (venueOf(file)) return allAgesOk(file);
-    var t = window.SAPS_TICKETS || {};
-    return Object.keys(t).some(function (w) { return url && t[w] === url && allAgesOk(w); });
-  }
-
-  function addAllAgesNote(before) {
-    if (!before || !before.parentNode) return null;
-    var n = document.createElement('p');
-    n.className = 'saps-aa-note';
-    n.textContent = 'Showing all-ages venues only (change in Settings)';
-    before.parentNode.insertBefore(n, before);
-    return n;
-  }
+  if (page === 'calendar') setupCalendar();
   markMenu();
 
   function setupIndex() {
