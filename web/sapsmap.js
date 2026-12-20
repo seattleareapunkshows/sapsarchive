@@ -125,9 +125,15 @@
     var d = new Date(day + 'T12:00:00');
     var nice = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     var shows = order.reduce(function (a, k) { return a + groups[k].files.length; }, 0);
+    var missing = ((window.SAPS_UNPLACED || {})[day] || []).filter(function (n, i, arr) { return arr.indexOf(n) === i; });
+    var note = '';
+    if (missing.length) {
+      note = '<em>' + (Object.keys(GEO).length ? 'Not on the map yet: ' + esc(missing.join(', ')) :
+        'Venue locations haven\'t been looked up yet') + '</em>';
+    }
     var div = L.DomUtil.create('div', 'title');
     div.innerHTML = '<b>Shows today</b><span>' + esc(nice) + (shows ? ' &middot; ' + shows + (shows === 1 ? ' show' : ' shows') : '') + '</span>' +
-      (shows ? '' : '<em>No shows on the map today' + (allAgesOnly ? ' at all-ages venues' : '') + '</em>');
+      (shows || missing.length ? '' : '<em>No shows on the map today' + (allAgesOnly ? ' at all-ages venues' : '') + '</em>') + note;
     L.DomEvent.disableClickPropagation(div);
     return div;
   };
