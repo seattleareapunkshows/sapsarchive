@@ -85,7 +85,7 @@ img {
 </style>
 
 <script>(function(){if(window.SAPSApp)return;var r=document.documentElement;r.classList.add('saps-web','saps-loading');try{var t=localStorage.getItem('saps.theme'),f=localStorage.getItem('saps.font');if(t)r.setAttribute('data-theme',t);if(f)r.setAttribute('data-font',f);if(localStorage.getItem('saps.wallIcons')==='0')r.classList.add('saps-noicons');if(localStorage.getItem('saps.wallDates')==='0')r.classList.add('saps-nodates');}catch(e){}if(!document.querySelector('meta[name=viewport]')){var m=document.createElement('meta');m.name='viewport';m.content='width=device-width, initial-scale=1';document.head.appendChild(m);}setTimeout(function(){r.classList.remove('saps-loading');},3000);})();</script>
-<link rel="stylesheet" href="web/saps.css?v=50b9c31b">
+<link rel="stylesheet" href="web/saps.css?v=7184964e">
 <link rel="alternate" type="application/rss+xml" title="Seattle Area Punk Shows" href="feed.xml">
 </head>
 <body>
@@ -108,7 +108,7 @@ img {
 </select>
 </div>
 <div class="counter" id="counter">
- 139 upcoming events listed.
+ 141 upcoming events listed.
 </div>
 <div class="nav" id="topNav"></div>
 <div class="saps-links" style="display: flex; justify-content: center; gap: 40px; margin-top: 20px; font-size: 20px;">
@@ -385,6 +385,11 @@ img {
 </div>
 
 <div class="flyer" data-month="1">
+<img src="images/01.18.27 At Real Art Tacoma.jpg" loading="lazy" onclick="openViewer('images/01.18.27 At Real Art Tacoma.jpg')">
+<div class="caption">January 18th, 2027</div>
+</div>
+
+<div class="flyer" data-month="1">
 <img src="images/01.19.27 at El Corazon.jpg" loading="lazy" onclick="openViewer('images/01.19.27 at El Corazon.jpg')">
 <div class="caption">January 19th, 2027</div>
 </div>
@@ -610,6 +615,11 @@ img {
 </div>
 
 <div class="flyer" data-month="2">
+<img src="images/02.26.27 At Real Art.jpg" loading="lazy" onclick="openViewer('images/02.26.27 At Real Art.jpg')">
+<div class="caption">February 26th, 2027</div>
+</div>
+
+<div class="flyer" data-month="2">
 <img src="images/02.26.27 in Seattle.jpg" loading="lazy" onclick="openViewer('images/02.26.27 in Seattle.jpg')">
 <div class="caption">February 26th, 2027</div>
 </div>
@@ -826,7 +836,7 @@ img {
 </div>
 <script>
 const perPage = 30
-const totalEvents = 139
+const totalEvents = 141
 let flyers = Array.from(document.querySelectorAll(".flyer"))
 let filtered = flyers
 let currentPage = 1
@@ -869,7 +879,7 @@ render()
 <div class="Donate" style="margin-top:2px; text-align:center; font-size:20px;">
 Like the Site? <a href="https://www.paypal.me/electricblizzard" style="color:#00ff04; text-decoration:Bold;">Buy Me A Beer</a>
 </div>
-<script src="web/venues.js?v=ca35deba"></script>
-<script src="web/saps.js?v=0022ce2b"></script>
+<script src="web/venues.js?v=4246c3a0"></script>
+<script src="web/saps.js?v=69ff03a3"></script>
 </body>
 </html>
