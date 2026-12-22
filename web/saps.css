@@ -164,3 +164,5 @@ html.saps-web.saps-nodates #flyerWall .caption{display:none!important}
 html.saps-web #viewer .saps-vdate{font-weight:bold;margin-bottom:2px}
 html.saps-web .saps-wallmap{box-sizing:border-box;width:min(1180px,calc(100% - 24px));max-width:none;margin:6px auto 18px;align-self:center;flex:none}
 @media (max-width:700px){html.saps-web .saps-wallmap{width:75%}}
+html.saps-web #sapsSettings,html.saps-web #sapsSettings *:not(svg):not(path){font-family:'SAPS Typewriter','Special Elite','Courier New',monospace!important;letter-spacing:normal!important}
+html.saps-web .saps-follow-row .saps-apk{flex-basis:100%}
