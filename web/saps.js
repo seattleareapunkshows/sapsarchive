@@ -14,6 +14,7 @@
   var SITE = 'https://www.seattleareapunkshows.org/';
   var EMAIL = 'seattleareapunkshows@gmail.com';
   var DONATE = 'https://www.paypal.me/electricblizzard';
+  var APK = 'https://github.com/seattleareapunkshows/sapsarchive/releases/latest';
   var FOLLOW = [
     ['Instagram', 'https://www.instagram.com/seattleareapunkshowsss'],
     ['Bluesky', 'https://bsky.app/profile/sapspresents.bsky.social'],
@@ -44,6 +45,7 @@
     mail: 'M20,4H4c-1.1,0 -1.99,0.9 -1.99,2L2,18c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zM20,8l-8,5 -8,-5V6l8,5 8,-5v2z',
     settings: 'M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94 0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6 3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z',
     link: 'M3.9,12c0,-1.71 1.39,-3.1 3.1,-3.1h4V7H7c-2.76,0 -5,2.24 -5,5s2.24,5 5,5h4v-1.9H7c-1.71,0 -3.1,-1.39 -3.1,-3.1zM8,13h8v-2H8v2zm9,-6h-4v1.9h4c1.71,0 3.1,1.39 3.1,3.1s-1.39,3.1 -3.1,3.1h-4V17h4c2.76,0 5,-2.24 5,-5s-2.24,-5 -5,-5z',
+    news: 'M4,4h16c1.1,0 2,0.9 2,2v12c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2V6c0,-1.1 0.9,-2 2,-2zM5,7v3h14V7H5zM5,12v5h6v-5H5zM13,12v2h6v-2h-6zM13,15.5v1.5h6v-1.5h-6z',
     beer: 'M7,2h10l-1,4H8zM6,7h12v11c0,2.21 -1.79,4 -4,4h-4c-2.21,0 -4,-1.79 -4,-4z'
   };
   function svg(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>'; }
@@ -244,7 +246,7 @@
   }
 
   var refreshBaseRef = null;
-  var page = document.getElementById('flyerWall') ? 'index' : document.getElementById('monthSelect') ? 'calendar' : document.getElementById('sapsPresents') ? 'presents' : 'presales';
+  var page = document.getElementById('flyerWall') ? 'index' : document.getElementById('monthSelect') ? 'calendar' : document.getElementById('sapsPresents') ? 'presents' : document.getElementById('sapsNews') ? 'news' : 'presales';
   var view = 'all';
   var titles = { all: 'Seattle Area Punk Shows', bookmarks: 'Bookmarked Events', venues: 'Venues', settings: 'Settings' };
 
@@ -268,6 +270,7 @@
     '<div class="saps-sep"></div>' +
     (!window.SAPS_PRESENTS ? '' : item('presents.html', ICON.star, 'SAPS Presents', 'presents')) +
     (window.SAPS_PRESALES === 0 ? '' : item('presales.html', ICON.ticket, 'Pre-Sales', 'presales')) +
+    (!window.SAPS_NEWS ? '' : item('news.html', ICON.news, 'News', 'news')) +
     item(ix + '#venues', ICON.place, 'Venues', 'venues') +
     item(ix + '#', ICON.home, 'All Shows', 'all') +
     item('calendar.html', ICON.event, 'Calendar View', 'calendar') +
@@ -291,7 +294,7 @@
   function markMenu() {
     var cur = page === 'index' ? view : page, items = drawer.querySelectorAll('[data-view]');
     for (var i = 0; i < items.length; i++) items[i].classList.toggle('current', items[i].getAttribute('data-view') === cur);
-    var t = page === 'index' ? titles[view] : page === 'calendar' ? 'Calendar' : page === 'presents' ? 'SAPS Presents' : 'Pre-Sales';
+    var t = page === 'index' ? titles[view] : page === 'calendar' ? 'Calendar' : page === 'presents' ? 'SAPS Presents' : page === 'news' ? 'News' : 'Pre-Sales';
     bar.querySelector('.saps-title').textContent = t;
   }
   updateMenuCount();
@@ -608,7 +611,7 @@
     wallEl.parentNode.insertBefore(venuesPanel, wallEl.nextSibling);
     wallEl.parentNode.insertBefore(settingsPanel, venuesPanel.nextSibling);
 
-    var pickedVenue = '', venuePage = 1, VENUES_PER_PAGE = 10;
+    var pickedVenue = '', taggedVenue = '', venuePage = 1, VENUES_PER_PAGE = 10;
     function buildVenues() {
       var groups = {}, order = [];
       ALL.forEach(function (f) {
@@ -618,6 +621,9 @@
         if (!groups[k]) { groups[k] = { v: v, flyers: [] }; order.push(k); }
         groups[k].flyers.push({ src: src, file: file, cap: (f.querySelector('.caption') || {}).textContent || '' });
       });
+      // opened from a venue tag in a News post: show the venue even when it has nothing coming up
+      var tv = taggedVenue && byKey[taggedVenue], tk = tv && tv.city + '|' + tv.name;
+      if (tk && pickedVenue === tk && !groups[tk]) { groups[tk] = { v: tv, flyers: [] }; order.push(tk); }
       order.sort(function (a, b) {
         var ga = groups[a], gb = groups[b];
         var ca = ga.v ? cityOrder[ga.v.city] : 999, cb = gb.v ? cityOrder[gb.v.city] : 999;
@@ -702,6 +708,13 @@
           grid.appendChild(t);
         });
         list.appendChild(grid);
+        if (!g.flyers.length) {
+          var none = document.createElement('div');
+          none.className = 'saps-empty';
+          none.textContent = allAgesOnly() && v && v.allAges !== 'yes' && v.allAges !== 'sometimes'
+            ? 'Shows here are hidden because "Show only all-ages venues" is on in Settings.' : 'No upcoming shows here right now.';
+          list.appendChild(none);
+        }
       });
       venuesPanel.querySelector('#sapsVenuePick').addEventListener('change', function (e) {
         pickedVenue = e.target.value;
@@ -718,15 +731,15 @@
         '<label class="saps-row"><span>Theme</span><select class="saps-select" id="sapsTheme">' + themeOpts + '</select></label>' +
         '<label class="saps-row"><span>Font</span><select class="saps-select" id="sapsFont">' + fontOpts + '</select></label>' +
         '<h3>All Shows</h3>' +
-        '<label class="saps-row"><span>Show buttons under flyers<small>Bookmark, tickets and map buttons. They still show when you open a flyer</small></span>' +
+        '<label class="saps-row"><span>Show buttons under flyers</span>' +
         '<input type="checkbox" id="sapsWallIcons"' + (wallIcons() ? ' checked' : '') + '></label>' +
-        '<label class="saps-row"><span>Show dates under flyers<small>The date still shows when you open a flyer</small></span>' +
+        '<label class="saps-row"><span>Show dates under flyers</span>' +
         '<input type="checkbox" id="sapsWallDates"' + (wallDates() ? ' checked' : '') + '></label>' +
         '<h3>Venues</h3>' +
-        '<label class="saps-row"><span>Show only all-ages venues<small>Hides shows at 21+ venues everywhere on the site</small></span>' +
+        '<label class="saps-row"><span>Show only all-ages venues</span>' +
         '<input type="checkbox" id="sapsAllAges"' + (allAgesOnly() ? ' checked' : '') + '></label>' +
-        '<h3>Follow</h3>' +
-        '<div class="saps-follow-row">' + FOLLOW.map(function (f) { return '<a class="saps-button" href="' + f[1] + '" target="_blank" rel="noopener">' + f[0] + '</a>'; }).join('') +
+        '<h3>Extras</h3>' +
+        '<div class="saps-follow-row"><a class="saps-button saps-apk" href="' + APK + '" target="_blank" rel="noopener">Get The Android App</a>' + FOLLOW.map(function (f) { return '<a class="saps-button" href="' + f[1] + '" target="_blank" rel="noopener">' + f[0] + '</a>'; }).join('') +
         '<a class="saps-button" href="feed.xml" id="sapsRss">RSS Feed</a></div>' +
         '<h3>Support</h3>' +
         '<div class="saps-follow-row"><a class="saps-button saps-donate" href="' + DONATE + '" target="_blank" rel="noopener">' + svg(ICON.beer) + '<span>Donate</span></a></div>';
@@ -746,7 +759,10 @@
 
     function showView() {
       var h = (location.hash || '').replace('#', '');
-      view = titles[h] ? h : 'all';
+      var tag = /^venue=([a-z0-9]+)$/i.exec(h), tagged = tag && byKey[tag[1].toLowerCase()];
+      if (tagged) { taggedVenue = tag[1].toLowerCase(); pickedVenue = tagged.city + '|' + tagged.name; }
+      else if (taggedVenue) { taggedVenue = ''; pickedVenue = ''; }
+      view = tag ? 'venues' : titles[h] ? h : 'all';
       var wall = view === 'all' || view === 'bookmarks';
       wallParts.forEach(function (el) { el.classList.toggle('saps-hidden', !wall); });
       venuesPanel.classList.toggle('saps-hidden', view !== 'venues');
