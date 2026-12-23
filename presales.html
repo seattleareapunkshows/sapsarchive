@@ -16,6 +16,8 @@ header{ padding:30px; text-align:center; font-size:34px; font-weight:bold; }
 .lineup{ font-size:14px; line-height:1.6; opacity:.9; }
 .ticket{ display:inline-block; margin-top:12px; padding:8px 14px; background:#ff3c3c; border-radius:5px; color:white !important; text-decoration:none; font-weight:bold; }
 .ticket:hover{ background:#ff5555; }
+#viewer{ position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.94); display:none; justify-content:center; align-items:center; z-index:9999; }
+#viewer img{ max-width:95%; max-height:60%; box-shadow:0 0 30px black; }
 </style>
 <meta name="description" content="Western Washington DIY Punk, Metal, Hardcore, Goth, and Emo Event Showlist and Promotions. Booking live events in and around the Seattle area since 2017 while offering the resources to find and book your own.">
 <meta property="og:type" content="website">
@@ -80,7 +82,7 @@ img {
 </style>
 
 <script>(function(){if(window.SAPSApp)return;var r=document.documentElement;r.classList.add('saps-web','saps-loading');try{var t=localStorage.getItem('saps.theme'),f=localStorage.getItem('saps.font');if(t)r.setAttribute('data-theme',t);if(f)r.setAttribute('data-font',f);if(localStorage.getItem('saps.wallIcons')==='0')r.classList.add('saps-noicons');if(localStorage.getItem('saps.wallDates')==='0')r.classList.add('saps-nodates');}catch(e){}if(!document.querySelector('meta[name=viewport]')){var m=document.createElement('meta');m.name='viewport';m.content='width=device-width, initial-scale=1';document.head.appendChild(m);}setTimeout(function(){r.classList.remove('saps-loading');},3000);})();</script>
-<link rel="stylesheet" href="web/saps.css?v=7184964e">
+<link rel="stylesheet" href="web/saps.css?v=7c4a9208">
 <link rel="alternate" type="application/rss+xml" title="Seattle Area Punk Shows" href="feed.xml">
 </head>
 <body>
@@ -92,11 +94,22 @@ img {
 <a href="https://www.seattleareapunkshows.org/calendar.html" style="color:#00ff04; text-decoration:Bold;">Switch to Calendar View</a>
 </div>
 </header>
+<div class="saps-jump" id="venueJump" style="display:none"><select aria-label="Jump to a venue"></select></div>
 <div class="nav saps-cardnav" id="cardNavTop"></div>
 <div class="container">
 
 <div class="card">
-<a href="https://app.opendate.io/e/new-year-s-eve-party-with-tiger-penis-john-honda-december-31-2026-816734" target="_blank"><img class="flyer" src="images/12.31.26%20At%20Belltown%20Yacht%20Club.jpg" loading="lazy"></a>
+<img class="flyer" src="images/12.26.26%20At%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
+<div class="content">
+<div class="date">December 26th, 2026</div>
+<div class="headliner">Boydream</div>
+<div class="lineup"></div>
+<a class="ticket" href="https://www.elcorazonseattle.com/shows/boydream-26-dec" target="_blank">Tickets</a>
+</div>
+</div>
+
+<div class="card">
+<img class="flyer" src="images/12.31.26%20At%20Belltown%20Yacht%20Club.jpg" loading="lazy" data-venue="Belltown Yacht Club" alt="Flyer">
 <div class="content">
 <div class="date">December 31st, 2026</div>
 <div class="headliner">New Year's Eve Party with Tiger Penis</div>
@@ -106,7 +119,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1612168/high-on-fire-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/01.01.27%20at%20The%20Showbox.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.01.27%20at%20The%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
 <div class="content">
 <div class="date">January 1st, 2027</div>
 <div class="headliner">High On Fire</div>
@@ -116,7 +129,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://app.opendate.io/e/the-fall-outs-the-lavender-flu-suprrr-powrrr-january-09-2027-801496" target="_blank"><img class="flyer" src="images/01.09.27%20at%20Belltown%20Yacht%20Club.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.09.27%20at%20Belltown%20Yacht%20Club.jpg" loading="lazy" data-venue="Belltown Yacht Club" alt="Flyer">
 <div class="content">
 <div class="date">January 9th, 2027</div>
 <div class="headliner">The Fall-Outs</div>
@@ -126,7 +139,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/fear-of-horses-january-09-2027-791666/" target="_blank"><img class="flyer" src="images/01.09.27%20at%20Vera%20Project%20.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.09.27%20at%20Vera%20Project%20.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
 <div class="content">
 <div class="date">January 9th, 2027</div>
 <div class="headliner">Fear of Horses</div>
@@ -136,7 +149,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/skiimo-january-12-2027-759100/" target="_blank"><img class="flyer" src="images/01.12.27%20at%20The%20Vera%20Project.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.12.27%20at%20The%20Vera%20Project.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
 <div class="content">
 <div class="date">January 12th, 2027</div>
 <div class="headliner">Skiimo</div>
@@ -146,7 +159,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/robo-pumpkin-women-in-peril-january-13-2027-759090/" target="_blank"><img class="flyer" src="images/01.13.27%20at%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.13.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">January 13th, 2027</div>
 <div class="headliner">Robo Pumpkin & Women In Peril</div>
@@ -156,7 +169,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/mustard-plug-14-jan" target="_blank"><img class="flyer" src="images/01.14.27%20at%20El%20Corazon.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.14.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
 <div class="content">
 <div class="date">January 14th, 2027</div>
 <div class="headliner">Mustard Plug</div>
@@ -166,17 +179,17 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.etix.com/ticket/p/59697166/accused-adwith-open-veinsburning-bloodtachus-inferis-and-late-night-shinner-seattle-baba-yaga" target="_blank"><img class="flyer" src="images/01.15.27%20at%20Baba%20Yaga.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.15.27%20at%20Baba%20Yaga.jpg" loading="lazy" data-venue="Baba Yaga" alt="Flyer">
 <div class="content">
 <div class="date">January 15th, 2027</div>
-<div class="headliner">Accused A.D. with Open Veins</div>
-<div class="lineup">Burning Blood<br>Tachus Inferis and Late Night Shinner</div>
+<div class="headliner">Accused A.D.</div>
+<div class="lineup">Open Veins<br>Burning Blood<br>Tachus Inferis<br>Late Night Shinner</div>
 <a class="ticket" href="https://www.etix.com/ticket/p/59697166/accused-adwith-open-veinsburning-bloodtachus-inferis-and-late-night-shinner-seattle-baba-yaga" target="_blank">Tickets</a>
 </div>
 </div>
 
 <div class="card">
-<a href="https://app.opendate.io/e/the-zack-static-sect-once-for-kicks-xray-zeroxx-the-stress-balls-january-15-2027-813454" target="_blank"><img class="flyer" src="images/01.15.27%20at%20Belltown%20Yacht%20Club.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.15.27%20at%20Belltown%20Yacht%20Club.jpg" loading="lazy" data-venue="Belltown Yacht Club" alt="Flyer">
 <div class="content">
 <div class="date">January 15th, 2027</div>
 <div class="headliner">The Zack Static Sect</div>
@@ -186,7 +199,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/black-flag-19-jan" target="_blank"><img class="flyer" src="images/01.19.27%20at%20El%20Corazon.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.19.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
 <div class="content">
 <div class="date">January 19th, 2027</div>
 <div class="headliner">Black Flag</div>
@@ -196,7 +209,17 @@ img {
 </div>
 
 <div class="card">
-<a href="https://app.opendate.io/e/great-falls-record-release-january-23-2027-759101" target="_blank"><img class="flyer" src="images/01.23.27%20Great%20Falls%2C%20Lana%20Del%20Rabies%2C%20Total%20Power%20Exchange%2C%20Beautiful%20Light%20at%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.21.27%20At%20Rabbit%20Box.jpg" loading="lazy" data-venue="The Rabbit Box" alt="Flyer">
+<div class="content">
+<div class="date">January 21st, 2027</div>
+<div class="headliner">Stetson Heat Seeker</div>
+<div class="lineup">Discount Girlfriend<br>& Brat</div>
+<a class="ticket" href="https://tickets.venuepilot.com/e/stetson-heat-seeker-discount-girlfriend-brat-2027-01-21-the-rabbit-box-theatre-seattle-dbe26f" target="_blank">Tickets</a>
+</div>
+</div>
+
+<div class="card">
+<img class="flyer" src="images/01.23.27%20Great%20Falls%2C%20Lana%20Del%20Rabies%2C%20Total%20Power%20Exchange%2C%20Beautiful%20Light%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">January 23rd, 2027</div>
 <div class="headliner">Great Falls</div>
@@ -206,17 +229,17 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/the-wacken-metal-battle-usa-washington-preliminary-round-23-jan" target="_blank"><img class="flyer" src="images/01.23.27%20at%20The%20Funhouse.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.23.27%20at%20The%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
 <div class="content">
 <div class="date">January 23rd, 2027</div>
-<div class="headliner">The Metal Mixtape and The Funhouse present</div>
+<div class="headliner">Metal Battle 2027</div>
 <div class="lineup"></div>
 <a class="ticket" href="https://www.elcorazonseattle.com/shows/the-wacken-metal-battle-usa-washington-preliminary-round-23-jan" target="_blank">Tickets</a>
 </div>
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/foxboro-january-24-2027-791635/" target="_blank"><img class="flyer" src="images/01.24.27%20At%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.24.27%20At%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">January 24th, 2027</div>
 <div class="headliner">Foxboro</div>
@@ -226,7 +249,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://app.opendate.io/e/berzerk-raging-nathans-kids-on-fire-trash-sound-conglomerate-january-29-2027-815050" target="_blank"><img class="flyer" src="images/01.29.27%20Berzerk%2C%20Raging%20Nathans%2C%20Kids%20on%20Fire%2C%20Trash%20Sound%20Conglomerate%20at%20Belltown%20Yacht%20Club.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.29.27%20Berzerk%2C%20Raging%20Nathans%2C%20Kids%20on%20Fire%2C%20Trash%20Sound%20Conglomerate%20at%20Belltown%20Yacht%20Club.jpg" loading="lazy" data-venue="Belltown Yacht Club" alt="Flyer">
 <div class="content">
 <div class="date">January 29th, 2027</div>
 <div class="headliner">Berzerk</div>
@@ -236,7 +259,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/susquatch-fest-january-29-2027-759068/" target="_blank"><img class="flyer" src="images/01.29.27%20at%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.29.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">January 29th, 2027</div>
 <div class="headliner">Susquatch Fest</div>
@@ -246,7 +269,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/escape-from-the-zoo-if-you-re-treadin-water-you-re-still-kickin-2027-tour-30-jan#tickets" target="_blank"><img class="flyer" src="images/01.30.27%20at%20Funhouse.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.30.27%20at%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
 <div class="content">
 <div class="date">January 30th, 2027</div>
 <div class="headliner">Escape From The Zoo</div>
@@ -256,27 +279,27 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/empty-shell-casing-since-my-beloved-guilt-trinity-january-30-2027-759103/" target="_blank"><img class="flyer" src="images/01.30.27%20at%20Vera%20Project.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.30.27%20at%20Vera%20Project.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
 <div class="content">
 <div class="date">January 30th, 2027</div>
-<div class="headliner">Empty Shell Casing Since My Beloved Guilt Trinity</div>
-<div class="lineup"></div>
+<div class="headliner">Empty Shell Casing</div>
+<div class="lineup">Since My Beloved<br>Guilt<br>Trinity</div>
 <a class="ticket" href="https://opendatecal.theveraproject.org/events/empty-shell-casing-since-my-beloved-guilt-trinity-january-30-2027-759103/" target="_blank">Tickets</a>
 </div>
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/saidan-three-stars-glimmering-between-astral-spacing-tour-31-jan" target="_blank"><img class="flyer" src="images/01.31.27%20at%20Funhouse.jpg" loading="lazy"></a>
+<img class="flyer" src="images/01.31.27%20at%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
 <div class="content">
 <div class="date">January 31st, 2027</div>
-<div class="headliner">Saidan - Three Stars Glimmering Between Astral Spacing Tour</div>
+<div class="headliner">Saidan</div>
 <div class="lineup"></div>
 <a class="ticket" href="https://www.elcorazonseattle.com/shows/saidan-three-stars-glimmering-between-astral-spacing-tour-31-jan" target="_blank">Tickets</a>
 </div>
 </div>
 
 <div class="card">
-<a href="https://app.promotix.com/events/details/Mr--Dinkles--Chewing-Gum--Nogginless-tickets" target="_blank"><img class="flyer" src="images/02.04.27%20Mr.%20Dinkles%2C%20Chewing%20Gum%2C%20Nogginless.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.04.27%20Mr.%20Dinkles%2C%20Chewing%20Gum%2C%20Nogginless.jpg" loading="lazy" data-venue="Lucky Liquor" alt="Flyer">
 <div class="content">
 <div class="date">February 4th, 2027</div>
 <div class="headliner">Mr. Dinkles</div>
@@ -286,7 +309,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/femmes-to-the-front-february-05-2027-793161/" target="_blank"><img class="flyer" src="images/02.05.27%20At%20Vera%20Project.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.05.27%20At%20Vera%20Project.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
 <div class="content">
 <div class="date">February 5th, 2027</div>
 <div class="headliner">Femmes to the Front</div>
@@ -296,7 +319,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://clockoutlounge.com/tm-event/clock-out-lounge-presents-the-briefs-record-release-w-the-darts-the-neins-dj-thirst-n-howl/" target="_blank"><img class="flyer" src="images/02.05.27%20The%20Briefs%2C%20The%20Darts%2C%20The%20Neins%2C%20DJ%20Thirst%20N%20Howl%20at%20Clock%20Out%20Lounge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.05.27%20The%20Briefs%2C%20The%20Darts%2C%20The%20Neins%2C%20DJ%20Thirst%20N%20Howl%20at%20Clock%20Out%20Lounge.jpg" loading="lazy" data-venue="Clock Out Lounge" alt="Flyer">
 <div class="content">
 <div class="date">February 5th, 2027</div>
 <div class="headliner">The Briefs</div>
@@ -306,17 +329,17 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.ticketweb.com/event/clock-out-lounge-presents-the-clock-out-lounge-tickets/15136713?theme=clockout" target="_blank"><img class="flyer" src="images/02.06.27%20At%20Clock%20Out%20Lounge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.06.27%20At%20Clock%20Out%20Lounge.jpg" loading="lazy" data-venue="Clock Out Lounge" alt="Flyer">
 <div class="content">
 <div class="date">February 6th, 2027</div>
-<div class="headliner">The Mummies w/ special guests TBA</div>
-<div class="lineup"></div>
+<div class="headliner">The Mummies</div>
+<div class="lineup">w/ special guests TBA</div>
 <a class="ticket" href="https://www.ticketweb.com/event/clock-out-lounge-presents-the-clock-out-lounge-tickets/15136713?theme=clockout" target="_blank">Tickets</a>
 </div>
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/haunt-me-07-feb" target="_blank"><img class="flyer" src="images/02.06.27%20At%20El%20Corazon.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.06.27%20At%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
 <div class="content">
 <div class="date">February 6th, 2027</div>
 <div class="headliner">Haunt Me</div>
@@ -326,7 +349,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://songkick.com/concerts/43575134-briefs-at-tracyton-movie-house" target="_blank"><img class="flyer" src="images/02.06.27%20The%20Briefs%2C%20The%20Darts%2C%20Vic%20Bondi%20%26%20His%20Issues%2C%20Klenow%20at%20Tracyton%20Movie%20House.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.06.27%20The%20Briefs%2C%20The%20Darts%2C%20Vic%20Bondi%20%26%20His%20Issues%2C%20Klenow%20at%20Tracyton%20Movie%20House.jpg" loading="lazy" data-venue="Tracyton Movie House" alt="Flyer">
 <div class="content">
 <div class="date">February 6th, 2027</div>
 <div class="headliner">The Briefs</div>
@@ -336,17 +359,17 @@ img {
 </div>
 
 <div class="card">
-<a href="https://happeningnext.com/event/mr-dinkles-flesh-produce-killbuzz-beautiful-freaks-eid1ef0lakxas9r" target="_blank"><img class="flyer" src="images/02.07.27%20Mr.%20Dinkles%2C%20Flesh%20Produce%2C%20Killbuzz%2C%20Beautiful%20Freaks%20at%20The%20Charleston.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.07.27%20Mr.%20Dinkles%2C%20Flesh%20Produce%2C%20Killbuzz%2C%20Beautiful%20Freaks%20at%20The%20Charleston.jpg" loading="lazy" data-venue="The Charleston" alt="Flyer">
 <div class="content">
 <div class="date">February 7th, 2027</div>
 <div class="headliner">Mr. Dinkles</div>
 <div class="lineup">Flesh Produce<br>Killbuzz<br>Beautiful Freaks</div>
-<a class="ticket" href="https://happeningnext.com/event/mr-dinkles-flesh-produce-killbuzz-beautiful-freaks-eid1ef0lakxas9r" target="_blank">Tickets</a>
+<a class="ticket" href="https://mrdinkles.eventbrite.com" target="_blank">Tickets</a>
 </div>
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/generacion-suicida-february-12-2027-780490/" target="_blank"><img class="flyer" src="images/02.12.27%20at%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.12.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">February 12th, 2027</div>
 <div class="headliner">Generacion Suicida</div>
@@ -356,7 +379,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.etix.com/ticket/p/78722296/weep-wave-single-release-wtea-eaterjasno-hate-knife-seattle-baba-yaga" target="_blank"><img class="flyer" src="images/02.13.27%20at%20Baba%20Yaga.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.13.27%20at%20Baba%20Yaga.jpg" loading="lazy" data-venue="Baba Yaga" alt="Flyer">
 <div class="content">
 <div class="date">February 13th, 2027</div>
 <div class="headliner">Tea Eater (Early Show)</div>
@@ -366,7 +389,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/picket-line-release-show-february-19-2027-798167/" target="_blank"><img class="flyer" src="images/02.19.27%20At%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.19.27%20At%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">February 19th, 2027</div>
 <div class="headliner">Picket line Release show</div>
@@ -376,7 +399,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/codefendants-jakob-nowell-and-the-castle-24-feb" target="_blank"><img class="flyer" src="images/02.24.27%20at%20El%20Corazon.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.24.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
 <div class="content">
 <div class="date">February 24th, 2027</div>
 <div class="headliner">CODEFENDANTS + Jakob Nowell and THE CASTLE</div>
@@ -386,7 +409,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/madball-25-feb" target="_blank"><img class="flyer" src="images/02.25.27%20at%20El%20Corazon.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.25.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
 <div class="content">
 <div class="date">February 25th, 2027</div>
 <div class="headliner">Madball</div>
@@ -396,7 +419,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://link.dice.fm/M1fa6a5e9348" target="_blank"><img class="flyer" src="images/02.27.27%20ACEPHALIX%2C%20SULFURIC%20CAUTERY%2C%20BLOOD%20MONOLITH%2C%20PHYSIQUE%2C%20HORSE%20BUTCHER%20at%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/02.27.27%20ACEPHALIX%2C%20SULFURIC%20CAUTERY%2C%20BLOOD%20MONOLITH%2C%20PHYSIQUE%2C%20HORSE%20BUTCHER%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">February 27th, 2027</div>
 <div class="headliner">ACEPHALIX</div>
@@ -406,17 +429,17 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.etix.com/ticket/p/55011106/dying-fetus-with-cryptopsy-and-gorgasm-seattle-baba-yaga" target="_blank"><img class="flyer" src="images/03.01.27%20At%20Baba%20Yaga.jpg" loading="lazy"></a>
+<img class="flyer" src="images/03.01.27%20At%20Baba%20Yaga.jpg" loading="lazy" data-venue="Baba Yaga" alt="Flyer">
 <div class="content">
 <div class="date">March 1st, 2027</div>
-<div class="headliner">Dying Fetus with Cryptopsy and Gorgasm</div>
-<div class="lineup"></div>
+<div class="headliner">Dying Fetus</div>
+<div class="lineup">Cryptopsy<br>Gorgasm</div>
 <a class="ticket" href="https://www.etix.com/ticket/p/55011106/dying-fetus-with-cryptopsy-and-gorgasm-seattle-baba-yaga" target="_blank">Tickets</a>
 </div>
 </div>
 
 <div class="card">
-<a href="https://www.ticketweb.com/event/clock-out-lounge-presents-knollw-clock-out-lounge-tickets/15085333?theme=clockout" target="_blank"><img class="flyer" src="images/03.05.27%20At%20Clock%20Out%20Lounge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/03.05.27%20At%20Clock%20Out%20Lounge.jpg" loading="lazy" data-venue="Clock Out Lounge" alt="Flyer">
 <div class="content">
 <div class="date">March 5th, 2027</div>
 <div class="headliner">Knoll w/ Undulation</div>
@@ -426,7 +449,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/upon-your-dead-body-march-10-2027-759084/" target="_blank"><img class="flyer" src="images/03.10.27%20at%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/03.10.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">March 10th, 2027</div>
 <div class="headliner">Upon Your Dead Body</div>
@@ -436,7 +459,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/boundaries-10-mar" target="_blank"><img class="flyer" src="images/03.10.27%20at%20El%20Corazon.jpg" loading="lazy"></a>
+<img class="flyer" src="images/03.10.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
 <div class="content">
 <div class="date">March 10th, 2027</div>
 <div class="headliner">Boundaries</div>
@@ -446,7 +469,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/the-body-cel-genesis-march-12-2027-792557/" target="_blank"><img class="flyer" src="images/03.12.27%20at%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/03.12.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">March 12th, 2027</div>
 <div class="headliner">The Body/Cel Genesis</div>
@@ -456,7 +479,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1690588/clutch-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/03.13.27%20at%20Showbox%20Sodo.jpg" loading="lazy"></a>
+<img class="flyer" src="images/03.13.27%20at%20Showbox%20Sodo.jpg" loading="lazy" data-venue="Showbox SoDo" alt="Flyer">
 <div class="content">
 <div class="date">March 13th, 2027</div>
 <div class="headliner">Clutch</div>
@@ -466,7 +489,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/chamber-14-mar" target="_blank"><img class="flyer" src="images/03.14.27%20at%20Funhouse.jpg" loading="lazy"></a>
+<img class="flyer" src="images/03.14.27%20at%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
 <div class="content">
 <div class="date">March 14th, 2027</div>
 <div class="headliner">Chamber</div>
@@ -476,7 +499,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/forever-grey-26-mar" target="_blank"><img class="flyer" src="images/03.26.27%20at%20The%20Funhouse.jpg" loading="lazy"></a>
+<img class="flyer" src="images/03.26.27%20at%20The%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
 <div class="content">
 <div class="date">March 26th, 2027</div>
 <div class="headliner">Forever Grey</div>
@@ -486,7 +509,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/truck-violence-march-31-2027-759073/" target="_blank"><img class="flyer" src="images/03.31.27%20at%20Black%20Lodge.jpg" loading="lazy"></a>
+<img class="flyer" src="images/03.31.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
 <div class="content">
 <div class="date">March 31st, 2027</div>
 <div class="headliner">Truck Violence</div>
@@ -496,17 +519,17 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.elcorazonseattle.com/shows/four-year-strong-rise-or-die-trying-25-year-anniversary-tour-03-apr" target="_blank"><img class="flyer" src="images/04.03.27%20at%20El%20Corazon.jpg" loading="lazy"></a>
+<img class="flyer" src="images/04.03.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
 <div class="content">
 <div class="date">April 3rd, 2027</div>
-<div class="headliner">Four Year Strong: Rise or Die Trying 25 Year Anniversary Tour</div>
+<div class="headliner">Four Year Strong</div>
 <div class="lineup"></div>
 <a class="ticket" href="https://www.elcorazonseattle.com/shows/four-year-strong-rise-or-die-trying-25-year-anniversary-tour-03-apr" target="_blank">Tickets</a>
 </div>
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1663933/the-damned-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/04.04.27%20at%20The%20Showbox.jpg" loading="lazy"></a>
+<img class="flyer" src="images/04.04.27%20at%20The%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
 <div class="content">
 <div class="date">April 4th, 2027</div>
 <div class="headliner">The Damned</div>
@@ -516,7 +539,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1678568/the-chats-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/04.10.27%20at%20The%20Showbox.jpg" loading="lazy"></a>
+<img class="flyer" src="images/04.10.27%20at%20The%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
 <div class="content">
 <div class="date">April 10th, 2027</div>
 <div class="headliner">The Chats</div>
@@ -526,7 +549,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1662628/lambrini-girls-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/04.15.27%20at%20Showbox.jpg" loading="lazy"></a>
+<img class="flyer" src="images/04.15.27%20at%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
 <div class="content">
 <div class="date">April 15th, 2027</div>
 <div class="headliner">Lambrini Girls</div>
@@ -536,17 +559,17 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.eventbrite.com/e/soulfly-nailbomb-incite-guests-tickets-2007040642590" target="_blank"><img class="flyer" src="images/04.16.27%20at%20The%20Charleston.jpg" loading="lazy"></a>
+<img class="flyer" src="images/04.16.27%20at%20The%20Charleston.jpg" loading="lazy" data-venue="The Charleston" alt="Flyer">
 <div class="content">
 <div class="date">April 16th, 2027</div>
-<div class="headliner">SOULFLY // NAILBOMB // INCITE + guests</div>
-<div class="lineup"></div>
+<div class="headliner">SOULFLY</div>
+<div class="lineup">NAILBOMB<br>INCITE<br>+ guests</div>
 <a class="ticket" href="https://www.eventbrite.com/e/soulfly-nailbomb-incite-guests-tickets-2007040642590" target="_blank">Tickets</a>
 </div>
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1704203/power-trip-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/04.20.27%20at%20Showbox.jpg" loading="lazy"></a>
+<img class="flyer" src="images/04.20.27%20at%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
 <div class="content">
 <div class="date">April 20th, 2027</div>
 <div class="headliner">Power Trip</div>
@@ -556,7 +579,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1616984/the-interrupters-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/04.26.27%20at%20Showbox%20Sodo.jpg" loading="lazy"></a>
+<img class="flyer" src="images/04.26.27%20at%20Showbox%20Sodo.jpg" loading="lazy" data-venue="Showbox SoDo" alt="Flyer">
 <div class="content">
 <div class="date">April 26th, 2027</div>
 <div class="headliner">The Interrupters</div>
@@ -566,7 +589,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://opendatecal.theveraproject.org/events/sister-wife-sex-strike-may-08-2027-759031/" target="_blank"><img class="flyer" src="images/05.08.27%20at%20The%20Vera%20Project.jpg" loading="lazy"></a>
+<img class="flyer" src="images/05.08.27%20at%20The%20Vera%20Project.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
 <div class="content">
 <div class="date">May 8th, 2027</div>
 <div class="headliner">Sister Wife Sex Strike</div>
@@ -576,7 +599,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1732916/carpenter-brut-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/05.24.27%20at%20Showbox%20Sodo.jpg" loading="lazy"></a>
+<img class="flyer" src="images/05.24.27%20at%20Showbox%20Sodo.jpg" loading="lazy" data-venue="Showbox SoDo" alt="Flyer">
 <div class="content">
 <div class="date">May 24th, 2027</div>
 <div class="headliner">Carpenter Brut</div>
@@ -586,7 +609,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1660131/she-past-away-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/06.09.27%20at%20Showbox.jpg" loading="lazy"></a>
+<img class="flyer" src="images/06.09.27%20at%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
 <div class="content">
 <div class="date">June 9th, 2027</div>
 <div class="headliner">She Past Away</div>
@@ -596,7 +619,7 @@ img {
 </div>
 
 <div class="card">
-<a href="https://www.axs.com/events/1722456/windhand-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001" target="_blank"><img class="flyer" src="images/09.14.27%20at%20Showbox.jpg" loading="lazy"></a>
+<img class="flyer" src="images/09.14.27%20at%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
 <div class="content">
 <div class="date">September 14th, 2027</div>
 <div class="headliner">Windhand</div>
@@ -607,11 +630,67 @@ img {
 
 </div>
 <div class="nav saps-cardnav" id="cardNavBottom"></div>
+<div id="viewer" class="saps-cardview" onclick="closeViewer()"><img id="viewerImg" alt="Flyer"><div id="viewerInfo"></div></div>
 <script>
 (function(){
-var PER = 20, page = 1;
+var PER = 20, page = 1, venue = '';
+function all(){ return Array.prototype.slice.call(document.querySelectorAll('.container .card')); }
+function pic(c){ return c.querySelector('img.flyer'); }
+function shown(){ return all().filter(function(c){ return !venue || pic(c).getAttribute('data-venue') === venue; }); }
+function size(){ var w = document.documentElement.clientWidth; document.documentElement.style.setProperty('--sz', window.SAPSApp ? Math.max(1, w / (screen.width || w)) : 1); }
+// the venues that have a show with a ticket link, in A-Z order
+function jump(){
+  var box = document.getElementById('venueJump'), sel = box.firstChild, count = {}, sort = function(n){ return n.toLowerCase().replace(/^the /, ''); };
+  all().forEach(function(c){ var v = pic(c).getAttribute('data-venue'); if (v && c.querySelector('a.ticket')) count[v] = (count[v] || 0) + 1; });
+  var names = Object.keys(count).sort(function(a, b){ return sort(a) < sort(b) ? -1 : 1; });
+  if (venue && !count[venue]) venue = '';
+  box.style.display = names.length ? '' : 'none';
+  sel.innerHTML = '<option value="">Jump to a venue</option>';
+  names.forEach(function(n){ var o = document.createElement('option'); o.value = n; o.textContent = n + ' (' + count[n] + ')'; sel.appendChild(o); });
+  if (venue) sel.options[0].textContent = 'All venues';
+  sel.value = venue;
+  sel.onchange = function(){ venue = sel.value; page = 1; draw(); };
+}
+function fileOf(src){ var s = String(src).split('?')[0]; s = s.slice(s.lastIndexOf('/') + 1); try { return decodeURIComponent(s); } catch (e) { return s; } }
+// a show can have one picture here and another in All Shows: use that one, so a bookmark made here works there too
+function showFile(c){
+  var f = fileOf(pic(c).getAttribute('src')), a = c.querySelector('a.ticket'), t = window.SAPS_TICKETS || {}, u = a && a.getAttribute('href');
+  if (!u || t[f]) return f;
+  return Object.keys(t).filter(function(k){ return t[k] === u && k.slice(0, 8) === f.slice(0, 8); })[0] || f;
+}
+window.SAPS_viewerFiles = function(){ return shown().map(showFile); };
+window.openViewer = function(src){
+  size();
+  var f = fileOf(src), c = shown().filter(function(x){ return showFile(x) === f; })[0], info = document.getElementById('viewerInfo');
+  info.innerHTML = '';
+  if (c) {
+    var a = c.querySelector('a.ticket');
+    if (a) { window.SAPS_TICKETS = window.SAPS_TICKETS || {}; if (!window.SAPS_TICKETS[f]) window.SAPS_TICKETS[f] = a.getAttribute('href'); }
+    ['date', 'headliner', 'lineup'].forEach(function(k){
+      var from = c.querySelector('.content .' + k), d = document.createElement('div');
+      if (!from || !from.textContent.trim()) return;
+      d.className = k; d.textContent = k === 'lineup' ? from.innerHTML.split(/<br>/i).map(function(x){ var t = document.createElement('i'); t.innerHTML = x; return t.textContent; }).join(', ') : from.textContent;
+      info.appendChild(d);
+    });
+  }
+  document.getElementById('viewerImg').src = src;
+  document.getElementById('viewer').style.display = 'flex';
+};
+window.closeViewer = function(){ document.getElementById('viewer').style.display = 'none'; };
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !document.querySelector('dialog[open]')) window.closeViewer(); });
+document.addEventListener('click', function(e){
+  var im = e.target.closest ? e.target.closest('.container .card img.flyer') : null;
+  if (im) window.openViewer('images/' + encodeURIComponent(showFile(im.closest('.card'))));
+});
+if (window.SAPSApp) document.getElementById('viewerImg').addEventListener('click', function(e){      // the website's own menu script does this there
+  e.stopPropagation();
+  var r = this.getBoundingClientRect(), list = window.SAPS_viewerFiles(), i = list.indexOf(fileOf(this.src)) + (e.clientX - r.left < r.width / 2 ? -1 : 1);
+  if (i >= 0 && i < list.length) window.openViewer('images/' + encodeURIComponent(list[i]));
+});
 function draw(){
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.container .card'));
+  size(); jump();
+  all().forEach(function(c){ c.style.display = 'none'; });
+  var cards = shown();
   var pages = Math.max(1, Math.ceil(cards.length / PER));
   if (page > pages) page = pages;
   cards.forEach(function(c, i){ c.style.display = (i >= (page-1)*PER && i < page*PER) ? '' : 'none'; });
@@ -642,7 +721,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <div class="Donate" style="margin-top:2px; text-align:center; font-size:20px;">
 <a href="https://www.paypal.me/electricblizzard" style="color:#00ff04; text-decoration:Bold;">Buy Me A Beer</a>
 </div>
-<script src="web/venues.js?v=6f00ac0d"></script>
-<script src="web/saps.js?v=69ff03a3"></script>
+<script src="web/venues.js?v=be0f0f1c"></script>
+<script src="web/submit.js?v=fca39dc9"></script>
+<script src="web/saps.js?v=937f4e78"></script>
 </body>
 </html>
