@@ -91,13 +91,14 @@
   applyLook();
 
   var VENUES = (window.SAPS_VENUES && window.SAPS_VENUES.cities) || [];
-  var byKey = {}, townVenue = {};
+  var byKey = {}, cityOrder = {}, townVenue = {};
   function key(n) {
     n = String(n || '').toLowerCase().trim();
     if (n.indexOf('the ') === 0) n = n.slice(4);
     return n.replace(/[^a-z0-9]/g, '');
   }
-  VENUES.forEach(function (c) {
+  VENUES.forEach(function (c, ci) {
+    cityOrder[c.city] = ci;
     c.venues.forEach(function (v) {
       v.city = c.city;
       byKey[key(v.name)] = v;
@@ -248,9 +249,9 @@
   }
 
   var refreshBaseRef = null;
-  var page = document.getElementById('flyerWall') ? 'index' : document.getElementById('monthSelect') ? 'calendar' : document.getElementById('sapsNews') ? 'news' : document.getElementById('sapsSubmit') ? 'submit' : 'presales';
+  var page = document.getElementById('flyerWall') ? 'index' : document.getElementById('monthSelect') ? 'calendar' : document.getElementById('sapsPresents') ? 'presents' : document.getElementById('sapsNews') ? 'news' : document.getElementById('sapsSubmit') ? 'submit' : 'presales';
   var view = 'all';
-  var titles = { all: 'Seattle Area Punk Shows', bookmarks: 'Bookmarked Events', settings: 'Settings' };
+  var titles = { all: 'Seattle Area Punk Shows', bookmarks: 'Bookmarked Events', venues: 'Venues', settings: 'Settings' };
 
   var bar = document.createElement('div');
   bar.className = 'saps-bar';
@@ -270,8 +271,10 @@
   drawer.innerHTML = '<div class="saps-dtitle">Seattle<br>Area<br>Punk<br>Shows</div><div class="saps-dbar"></div>' +
     item(ix + '#bookmarks', ICON.saved, 'Bookmarked Events', 'bookmarks') +
     '<div class="saps-sep"></div>' +
-    item('presales.html', ICON.ticket, 'Presales + Venues', 'presales') +
+    (!window.SAPS_PRESENTS ? '' : item('presents.html', ICON.star, 'SAPS Presents', 'presents')) +
+    (window.SAPS_PRESALES === 0 ? '' : item('presales.html', ICON.ticket, 'Pre-Sales', 'presales')) +
     (!window.SAPS_NEWS ? '' : item('news.html', ICON.news, 'News', 'news')) +
+    item(ix + '#venues', ICON.place, 'Venues', 'venues') +
     item(ix + '#', ICON.home, 'All Shows', 'all') +
     item('calendar.html', ICON.event, 'Calendar View', 'calendar') +
     item(window.SAPS_SUBMIT ? 'submit.html' : 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Flyer submission'), ICON.mail, 'Submit a Flyer', window.SAPS_SUBMIT ? 'submit' : '') +
@@ -299,7 +302,7 @@
   function markMenu() {
     var cur = page === 'index' ? view : page, items = drawer.querySelectorAll('[data-view]');
     for (var i = 0; i < items.length; i++) items[i].classList.toggle('current', items[i].getAttribute('data-view') === cur);
-    var t = page === 'index' ? titles[view] : page === 'calendar' ? 'Calendar' : page === 'news' ? 'News' : page === 'submit' ? 'Submit a Flyer' : 'Presales + Venues';
+    var t = page === 'index' ? titles[view] : page === 'calendar' ? 'Calendar' : page === 'presents' ? 'SAPS Presents' : page === 'news' ? 'News' : page === 'submit' ? 'Submit a Flyer' : 'Pre-Sales';
     bar.querySelector('.saps-title').textContent = t;
   }
   updateMenuCount();
@@ -314,7 +317,7 @@
     var src = srcOf(img);
     if (!/^\d/.test(fileOfSrc(src))) return;
     var vb = venueBox(fileOfSrc(src));
-    var dt = !wallDates() && !viewer.classList.contains('saps-cardview') ? dateText(fileOfSrc(src)) : '';
+    var dt = !wallDates() ? dateText(fileOfSrc(src)) : '';
     if (dt) {
       if (!vb) { vb = document.createElement('div'); vb.className = 'saps-venue'; }
       var dl = document.createElement('div'); dl.className = 'saps-vdate'; dl.textContent = dt;
@@ -336,12 +339,14 @@
   document.addEventListener('click', function (e) {
     var img = e.target && e.target.closest ? e.target.closest('img') : null;
     if (!img || (viewer && viewer.contains(img))) return;
-    viewerCtx = null;
+    var box = img.closest('.saps-thumbs');
+    viewerCtx = box ? [].map.call(box.querySelectorAll('img'), function (i) { return fileOfSrc(srcOf(i)); }) : null;
   }, true);
   function viewerList(cur) {
     if (viewerCtx && viewerCtx.indexOf(cur) >= 0) return viewerCtx;
     var lists = window.SAPS_viewerFiles ? [window.SAPS_viewerFiles()] : [];
     try { if (Array.isArray(filtered)) lists.push(filtered.map(function (f) { var i = imgOf(f); return i ? fileOfSrc(srcOf(i)) : ''; })); } catch (e) {}
+    lists.push([].map.call(document.querySelectorAll('#sapsVenues .saps-thumb img'), function (i) { return fileOfSrc(srcOf(i)); }));
     lists.push([].map.call(document.querySelectorAll('#flyerWall .flyer img'), function (i) { return fileOfSrc(srcOf(i)); }));
     for (var k = 0; k < lists.length; k++) if (lists[k].indexOf(cur) >= 0) return lists[k];
     return [];
@@ -382,6 +387,7 @@
 
   if (page === 'index') setupIndex();
   if (page === 'calendar') { filterCalendarAllAges(); setupCalendar(); }
+  if (page === 'presales' || page === 'presents') filterPresalesAllAges();
 
   function filterCalendarAllAges() {
     if (!allAgesOnly() || typeof EVENTS === 'undefined' || !EVENTS) return;
@@ -399,6 +405,26 @@
       if (!cell.classList.contains('today')) cell.classList.add('future-no-events');
     });
     addAllAgesNote(document.querySelector('.month') || document.body.firstElementChild);
+  }
+
+  function filterPresalesAllAges() {
+    if (!allAgesOnly()) return;
+    var cards = document.querySelectorAll('.card'), left = 0;
+    [].forEach.call(cards, function (card) {
+      var img = card.querySelector('img'), link = card.querySelector('a.ticket');
+      if (img && cardAllAges(fileOfSrc(srcOf(img)), link ? link.getAttribute('href') : '')) left++;
+      else card.parentNode.removeChild(card);
+    });
+    if (window.SAPS_paginate) window.SAPS_paginate();
+    if (left) return;
+    var note = addAllAgesNote(document.querySelector('.content') || document.querySelector('header'));
+    if (note) note.textContent = page === 'presents' ? 'No all-ages SAPS Presents shows right now. Turn off "all-ages venues only" in Settings to see them all.' : 'No all-ages pre-sales right now. Turn off "all-ages venues only" in Settings to see every pre-sale.';
+  }
+
+  function cardAllAges(file, url) {
+    if (venueOf(file)) return allAgesOk(file);
+    var t = window.SAPS_TICKETS || {};
+    return Object.keys(t).some(function (w) { return url && t[w] === url && allAgesOk(w); });
   }
 
   function addAllAgesNote(before) {
@@ -583,11 +609,127 @@
     }
     refreshBaseRef = refreshBase;
 
+    var venuesPanel = document.createElement('div');
+    venuesPanel.id = 'sapsVenues';
+    venuesPanel.className = 'saps-panel saps-hidden';
     var settingsPanel = document.createElement('div');
     settingsPanel.id = 'sapsSettings';
     settingsPanel.className = 'saps-panel saps-hidden';
     var wallEl = document.getElementById('flyerWall');
-    wallEl.parentNode.insertBefore(settingsPanel, wallEl.nextSibling);
+    wallEl.parentNode.insertBefore(venuesPanel, wallEl.nextSibling);
+    wallEl.parentNode.insertBefore(settingsPanel, venuesPanel.nextSibling);
+
+    var pickedVenue = '', taggedVenue = '', venuePage = 1, VENUES_PER_PAGE = 10;
+    function buildVenues() {
+      var groups = {}, order = [];
+      ALL.forEach(function (f) {
+        var src = srcOf(imgOf(f)), file = fileOfSrc(src), v = venueOf(file);
+        if (allAgesOnly() && !allAgesOk(file)) return;
+        var k = v ? v.city + '|' + v.name : 'Unsorted|Unsorted';
+        if (!groups[k]) { groups[k] = { v: v, flyers: [] }; order.push(k); }
+        groups[k].flyers.push({ src: src, file: file, cap: (f.querySelector('.caption') || {}).textContent || '' });
+      });
+      // opened from a venue tag in a News post: show the venue even when it has nothing coming up
+      var tv = taggedVenue && byKey[taggedVenue], tk = tv && tv.city + '|' + tv.name;
+      if (tk && pickedVenue === tk && !groups[tk]) { groups[tk] = { v: tv, flyers: [] }; order.push(tk); }
+      order.sort(function (a, b) {
+        var ga = groups[a], gb = groups[b];
+        var ca = ga.v ? cityOrder[ga.v.city] : 999, cb = gb.v ? cityOrder[gb.v.city] : 999;
+        if (ca !== cb) return ca - cb;
+        return key(ga.v ? ga.v.name : 'zzz').localeCompare(key(gb.v ? gb.v.name : 'zzz'));
+      });
+      var html = '<div class="saps-vpick"><select class="saps-select" id="sapsVenuePick"><option value="">All venues</option>';
+      var lastCity = null;
+      order.forEach(function (k) {
+        var g = groups[k], city = g.v ? g.v.city : 'Unsorted';
+        if (city !== lastCity) { if (lastCity !== null) html += '</optgroup>'; html += '<optgroup label="' + esc(city) + '">'; lastCity = city; }
+        html += '<option value="' + esc(k) + '"' + (k === pickedVenue ? ' selected' : '') + '>' + esc(g.v ? g.v.name : 'Unsorted') + ' (' + g.flyers.length + ')</option>';
+      });
+      if (lastCity !== null) html += '</optgroup>';
+      var single = !!(pickedVenue && groups[pickedVenue]);
+      var pages = Math.max(1, Math.ceil(order.length / VENUES_PER_PAGE));
+      if (venuePage > pages) venuePage = pages;
+      var nav = '';
+      if (!single && pages > 1) {
+        nav = '<div class="nav saps-vnav">';
+        for (var pi = 1; pi <= pages; pi++) nav += '<button type="button" data-page="' + pi + '"' + (pi === venuePage ? ' class="saps-current"' : '') + '>' + pi + '</button>';
+        nav += '</div>';
+      }
+      html += '</select></div>' + nav + '<div id="sapsVenueList"></div>' + nav;
+      venuesPanel.innerHTML = html;
+      var list = venuesPanel.querySelector('#sapsVenueList');
+      var shown = single ? [pickedVenue] : order.slice((venuePage - 1) * VENUES_PER_PAGE, venuePage * VENUES_PER_PAGE);
+      [].forEach.call(venuesPanel.querySelectorAll('.saps-vnav button'), function (b) {
+        b.addEventListener('click', function () {
+          venuePage = +b.getAttribute('data-page');
+          buildVenues();
+          venuesPanel.scrollIntoView();
+        });
+      });
+      if (!order.length) list.innerHTML = '<div class="saps-empty">No upcoming shows.</div>';
+      var city = null;
+      shown.forEach(function (k) {
+        var g = groups[k], v = g.v, c = v ? v.city : 'Unsorted';
+        if (c !== city) { var h = document.createElement('div'); h.className = 'saps-city'; h.textContent = c; list.appendChild(h); city = c; }
+        var head = document.createElement('div');
+        head.className = 'saps-vhead';
+        var nm = document.createElement('div');
+        nm.className = 'saps-vname';
+        nm.innerHTML = esc(v ? v.name : 'Unsorted') +
+          (!v ? '' : v.allAges === 'yes' ? '<span class="saps-vtag saps-aa">All ages</span>' :
+            v.allAges === 'sometimes' ? '<span class="saps-vtag saps-some">Sometimes all ages</span>' :
+            v.allAges === 'no' ? '<span class="saps-vtag saps-21">21+</span>' : '');
+        head.appendChild(nm);
+        if (v && v.address) head.appendChild(addressLink(v));
+        if (v) {
+          var links = document.createElement('div');
+          links.className = 'saps-vlinks';
+          [['Website', v.website], ['Instagram', v.instagram], ['Contact', v.contact]].forEach(function (l) {
+            if (!l[1]) return;
+            var a = document.createElement('a');
+            a.textContent = l[0];
+            a.href = l[1];
+            if (l[1].indexOf('mailto:') !== 0) { a.target = '_blank'; a.rel = 'noopener'; }
+            links.appendChild(a);
+          });
+          if (links.childNodes.length) head.appendChild(links);
+        }
+        list.appendChild(head);
+        if (shown.length === 1 && v && mapQuery(v)) {
+          var map = document.createElement('iframe');
+          map.className = 'saps-map';
+          map.loading = 'lazy';
+          map.referrerPolicy = 'no-referrer-when-downgrade';
+          map.title = 'Map of ' + v.name;
+          map.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(mapQuery(v)) + '&z=16&output=embed';
+          list.appendChild(map);
+        }
+        var grid = document.createElement('div');
+        grid.className = 'saps-thumbs';
+        g.flyers.forEach(function (fl) {
+          var t = document.createElement('div');
+          t.className = 'saps-thumb';
+          t.innerHTML = '<img loading="lazy" alt="">' + '<div></div>';
+          t.querySelector('img').src = fl.src;
+          t.querySelector('div').textContent = fl.cap;
+          t.addEventListener('click', function () { if (window.openViewer) window.openViewer(fl.src); });
+          grid.appendChild(t);
+        });
+        list.appendChild(grid);
+        if (!g.flyers.length) {
+          var none = document.createElement('div');
+          none.className = 'saps-empty';
+          none.textContent = allAgesOnly() && v && v.allAges !== 'yes' && v.allAges !== 'sometimes'
+            ? 'Shows here are hidden because "Show only all-ages venues" is on in Settings.' : 'No upcoming shows here right now.';
+          list.appendChild(none);
+        }
+      });
+      venuesPanel.querySelector('#sapsVenuePick').addEventListener('change', function (e) {
+        pickedVenue = e.target.value;
+        buildVenues();
+        window.scrollTo(0, 0);
+      });
+    }
 
     function buildSettings() {
       var themeOpts = Object.keys(THEMES).map(function (t) { return '<option value="' + t + '"' + (t === theme() ? ' selected' : '') + '>' + THEMES[t].label + '</option>'; }).join('');
@@ -625,12 +767,16 @@
 
     function showView() {
       var h = (location.hash || '').replace('#', '');
-      if (h === 'venues' || /^venue=/i.test(h)) { location.replace('presales.html' + (h === 'venues' ? '' : '#' + h)); return; }      // the Venues section has its own page now
-      view = titles[h] ? h : 'all';
+      var tag = /^venue=([a-z0-9]+)$/i.exec(h), tagged = tag && byKey[tag[1].toLowerCase()];
+      if (tagged) { taggedVenue = tag[1].toLowerCase(); pickedVenue = tagged.city + '|' + tagged.name; }
+      else if (taggedVenue) { taggedVenue = ''; pickedVenue = ''; }
+      view = tag ? 'venues' : titles[h] ? h : 'all';
       var wall = view === 'all' || view === 'bookmarks';
       wallParts.forEach(function (el) { el.classList.toggle('saps-hidden', !wall); });
+      venuesPanel.classList.toggle('saps-hidden', view !== 'venues');
       settingsPanel.classList.toggle('saps-hidden', view !== 'settings');
       if (wall) refreshBase(); else { var e = document.getElementById('sapsEmpty'); if (e) e.classList.add('saps-hidden'); mapWrap.classList.add('saps-hidden'); }
+      if (view === 'venues') buildVenues();
       if (view === 'settings') buildSettings();
       markMenu();
       document.title = view === 'all' ? 'SEATTLE AREA PUNK SHOWS' : titles[view] + ' \u2013 Seattle Area Punk Shows';
