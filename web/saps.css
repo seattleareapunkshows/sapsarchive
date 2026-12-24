@@ -73,19 +73,6 @@ html.saps-web .saps-venue-name{font-size:20px;font-weight:bold}
 html.saps-web .saps-addr{display:inline-block;padding:4px 2px;font-size:17px;color:var(--saps-accent)!important;text-decoration:underline}
 html.saps-web .saps-addr.saps-secret{color:#aaa!important;text-decoration:none}
 
-html.saps-web .saps-vpick{display:flex;justify-content:center;margin:0 0 14px}
-html.saps-web .saps-city{margin:22px 0 6px;font-size:34px;color:#fff;border-bottom:3px solid var(--saps-accent);padding-bottom:4px;text-align:center}
-html.saps-web .saps-vhead{margin:18px 0 6px;text-align:center}
-html.saps-web .saps-vname{font-size:22px;font-weight:bold;color:#fff}
-html.saps-web .saps-vname small{color:#aaa;font-size:16px;font-weight:normal}
-html.saps-web .saps-vtag{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--saps-accent);border-radius:20px;font-size:13px;color:var(--saps-accent);vertical-align:middle}
-html.saps-web .saps-vlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:2px 0 8px}
-html.saps-web .saps-vlinks a{color:var(--saps-link)!important;font-weight:bold;text-decoration:underline;font-size:17px}
-html.saps-web .saps-map{width:100%;height:280px;border:2px solid var(--saps-accent);margin:6px 0 10px;box-sizing:border-box;background:#111}
-html.saps-web .saps-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-html.saps-web .saps-thumb{background:#111;border:1px solid #333;cursor:pointer}
-html.saps-web .saps-thumb img{width:100%;height:auto;display:block}
-html.saps-web .saps-thumb div{text-align:center;font-size:14px;padding:6px 4px;color:#fff}
 html.saps-web .saps-empty{color:#aaa;font-size:18px;text-align:center;padding:30px 0}
 
 html.saps-web .saps-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #222;color:#fff;font-size:18px}
@@ -112,18 +99,11 @@ html.saps-web .saps-close svg path{fill:none!important}
 
 @media (max-width:600px){
   html.saps-web body>*:not(.saps-bar):not(.saps-drawer):not(.saps-shade){margin:12px 8px!important;padding:10px!important}
-  html.saps-web .saps-city{font-size:28px}
 }
 html.saps-web .saps-follow-row{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0}
 html.saps-web .saps-follow-row .saps-button{flex:1 1 120px;text-align:center}
 html.saps-web .saps-donate{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 html.saps-web .saps-donate svg{width:20px;height:20px;fill:currentColor}
-html.saps-web .saps-vtag.saps-aa{color:#3ee05a!important;border-color:#3ee05a!important}
-html.saps-web .saps-vtag.saps-some{color:#ffd21f!important;border-color:#ffd21f!important}
-html.saps-web .saps-vtag.saps-21{color:#ff4040!important;border-color:#ff4040!important}
-html.saps-web #sapsVenues.saps-panel{width:min(94%,1600px)}
-html.saps-web #sapsVenues .saps-thumbs{grid-template-columns:repeat(auto-fit,minmax(200px,440px));justify-content:center}
-html.saps-web #sapsVenues .saps-map{height:340px}
 @media (max-width:700px){
   html.saps-web #flyerWall{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:8px!important;width:100%!important}
   html.saps-web #flyerWall .flyer{margin:0!important;padding:0!important;min-width:0}
@@ -134,10 +114,6 @@ html.saps-web #sapsVenues .saps-map{height:340px}
 }
 html.saps-web .saps-addr,html.saps-web .saps-addr *{font-family:'SAPS Typewriter','Courier New',monospace!important;letter-spacing:normal!important}
 @media (max-width:700px){
-  html.saps-web .saps-vlinks{flex-wrap:nowrap;gap:4px 12px}
-  html.saps-web .saps-vlinks a{font-size:13px;white-space:nowrap}
-  html.saps-web #sapsVenues .saps-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
-  html.saps-web #sapsVenues .saps-thumb .caption,html.saps-web #sapsVenues .saps-thumb div{font-size:11px!important}
 }
 @media (hover:hover) and (pointer:fine){
   html.saps-web .saps-dl,html.saps-web .saps-share{display:none!important}
@@ -154,7 +130,6 @@ html.saps-web .saps-btn.saps-ticket{flex:1!important}
   html.saps-web .saps-btn.saps-ticket span{display:inline}
 }
 html.saps-web a.ticket,html.saps-web a.ticket:visited,html.saps-web a.ticket:hover{color:#fff!important}
-html.saps-web .saps-vnav{margin:14px 0}
 html.saps-web .saps-aa-note{text-align:center;color:#fff;background:rgba(0,0,0,.75);padding:8px 12px;margin:10px auto;max-width:900px;font-size:15px}
 html.saps-web .saps-mapbox{position:relative;height:440px;margin:6px 0 18px;border:2px solid var(--saps-accent);border-radius:8px;overflow:hidden;background:#111}
 html.saps-web .saps-mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -205,7 +180,3 @@ html.saps-web #viewer.saps-cardview{gap:10px}
 html.saps-web #viewer.saps-cardview .saps-ticket svg{display:none}
 html.saps-web #viewer.saps-cardview .saps-ticket span{display:inline}
 html.saps-web #viewer.saps-cardview .saps-ticket{flex:2!important}
-.saps-jump{text-align:center}
-.saps-jump select{-webkit-appearance:none;appearance:none;max-width:92%;min-height:calc(var(--sz,1)*50px);padding:calc(var(--sz,1)*8px) calc(var(--sz,1)*46px) calc(var(--sz,1)*8px) calc(var(--sz,1)*16px);font-size:calc(var(--sz,1)*18px);color:#fff!important;border:3px solid var(--saps-accent,#92dd3b)!important;border-radius:12px;cursor:pointer;
-  background:#000 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M7 10l5 5 5-5z'/></svg>") no-repeat right calc(var(--sz,1)*10px) center/calc(var(--sz,1)*28px)!important}
-.container .card .flyer{cursor:zoom-in}
