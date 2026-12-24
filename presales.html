@@ -2,21 +2,56 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>SEATTLE AREA PUNK SHOWS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presales + Venues - Seattle Area Punk Shows</title>
 <style>
 body{ background:#0f0f0f; color:white; font-family:Arial, Helvetica, sans-serif; margin:0; }
-header{ padding:30px; text-align:center; font-size:34px; font-weight:bold; }
-.container{ display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:40px; padding:40px; }
-.card{ background:#1b1b1b; border-radius:10px; overflow:hidden; box-shadow:0 5px 18px rgba(0,0,0,.6); transition:.2s; }
-.card:hover{ transform:scale(1.02); }
-.flyer{ width:100%; display:block; }
-.content{ padding:18px; text-align:center; }
-.date{ font-size:14px; opacity:.7; }
-.headliner{ font-size:24px; font-weight:bold; margin:6px 0 12px 0; }
-.lineup{ font-size:14px; line-height:1.6; opacity:.9; }
-.ticket{ display:inline-block; margin-top:12px; padding:8px 14px; background:#ff3c3c; border-radius:5px; color:white !important; text-decoration:none; font-weight:bold; }
-.ticket:hover{ background:#ff5555; }
-#viewer{ position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.94); display:none; justify-content:center; align-items:center; z-index:9999; }
+header{ padding:24px 12px; text-align:center; font-size:32px; font-weight:bold; }
+#pv{ display:block; box-sizing:border-box; width:min(94%,1600px); margin:16px auto; padding:18px 14px 26px; }
+#pv [hidden]{ display:none!important; }
+#pv select,#pv button{ font-family:inherit; }
+.pv-pick{ text-align:center; }
+.pv-pick select{ -webkit-appearance:none; appearance:none; cursor:pointer; width:min(100%,460px); min-height:52px; padding:8px 46px 8px 16px; font-size:20px; color:#fff!important; border:3px solid var(--saps-accent,#92dd3b)!important; border-radius:12px;
+  background:#000 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M7 10l5 5 5-5z'/></svg>") no-repeat right 10px center/28px!important; }
+.pv-checks{ display:flex; justify-content:center; gap:10px 28px; margin:14px auto 6px; max-width:760px; }
+.pv-checks label{ display:flex; align-items:center; gap:10px; min-height:44px; font-size:17px; line-height:1.25; text-align:left; cursor:pointer; }
+.pv-checks input{ flex:none; width:24px; height:24px; margin:0; accent-color:var(--saps-accent,#92dd3b); cursor:pointer; }
+.pv-checks label.off{ opacity:.6; cursor:default; }
+.pv-count{ margin:8px 0 4px; text-align:center; font-size:15px; color:#ccc; }
+.pv-more{ padding:4px 2px; min-height:32px; font-size:15px; color:var(--saps-accent,#92dd3b)!important; background:none!important; border:0; text-decoration:underline; cursor:pointer; }
+.pv-nav{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:14px 0; }
+.pv-nav button{ min-width:46px; min-height:46px; padding:6px 12px; font-size:20px; color:#fff; background:#000; border:2px solid var(--saps-accent,#92dd3b); border-radius:10px; cursor:pointer; }
+.pv-nav button.on{ color:#000; background:var(--saps-accent,#92dd3b); }
+.pv-city{ margin:26px 0 6px; padding-bottom:4px; text-align:center; font-size:30px; color:#fff; border-bottom:3px solid var(--saps-accent,#92dd3b); }
+.pv-head{ margin:20px 0 10px; text-align:center; }
+.pv-name{ font-size:22px; font-weight:bold; color:#fff; }
+.pv-tag{ display:inline-block; margin-left:8px; padding:1px 8px; border:1px solid; border-radius:20px; font-size:13px; font-weight:normal; vertical-align:middle; }
+.pv-tag.yes{ color:#3ee05a!important; } .pv-tag.sometimes{ color:#ffd21f!important; } .pv-tag.no{ color:#ff4040!important; }
+.pv-addr{ display:inline-block; padding:4px 2px; font-size:16px; color:var(--saps-accent,#92dd3b)!important; }
+span.pv-addr{ color:#aaa!important; }
+.pv-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px; }
+.pv-links a{ padding:4px 0; font-size:16px; font-weight:bold; color:var(--saps-link,#e0ce3c)!important; text-decoration:underline; }
+.pv-map{ display:block; width:100%; height:320px; box-sizing:border-box; margin:8px 0 14px; border:2px solid var(--saps-accent,#92dd3b); background:#111; }
+.pv-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,340px)); justify-content:center; align-items:start; gap:18px; }
+.pv-show{ overflow:hidden; background:#1b1b1b; border-radius:10px; text-align:center; box-shadow:0 5px 18px rgba(0,0,0,.6); }
+.pv-show img{ display:block; width:100%; height:auto; aspect-ratio:auto 4/5; background:#222; cursor:zoom-in; }
+.pv-info{ padding:10px 8px 14px; overflow-wrap:anywhere; }
+.pv-info .date{ font-size:14px; color:#ccc; }
+.pv-info .headliner{ margin:4px 0; font-size:21px; line-height:1.2; font-weight:bold; }
+.pv-info .lineup{ font-size:14px; line-height:1.45; }
+.pv-info .where{ display:block; margin:0 auto; padding:4px 0; font-size:14px; color:var(--saps-accent,#92dd3b)!important; background:none!important; border:0; text-decoration:underline; cursor:pointer; }
+.pv-info .ticket{ display:inline-block; margin-top:8px; padding:9px 16px; background:#ff3c3c; border-radius:5px; color:#fff!important; text-decoration:none; font-weight:bold; }
+.pv-info .ticket:hover{ background:#ff5555; }
+.pv-empty{ padding:26px 0; text-align:center; font-size:18px; color:#ccc; }
+@media (max-width:700px){
+  header{ font-size:26px; padding:16px 10px; }
+  #pv{ padding:14px 8px 20px; }
+  .pv-checks{ gap:10px; } .pv-checks label{ flex:1; gap:8px; font-size:14px; }
+  .pv-grid{ display:flex; flex-wrap:wrap; gap:10px; } .pv-show{ width:calc(50% - 5px); }
+  .pv-info .headliner{ font-size:17px; } .pv-info .lineup,.pv-info .date,.pv-info .where{ font-size:12px; }
+  .pv-map{ height:240px; } .pv-city{ font-size:26px; }
+}
+#viewer{ position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.94); display:none; flex-direction:column; justify-content:center; align-items:center; z-index:9999; }
 #viewer img{ max-width:95%; max-height:60%; box-shadow:0 0 30px black; }
 </style>
 <meta name="description" content="Western Washington DIY Punk, Metal, Hardcore, Goth, and Emo Event Showlist and Promotions. Booking live events in and around the Seattle area since 2017 while offering the resources to find and book your own.">
@@ -82,11 +117,11 @@ img {
 </style>
 
 <script>(function(){if(window.SAPSApp)return;var r=document.documentElement;r.classList.add('saps-web','saps-loading');try{var t=localStorage.getItem('saps.theme'),f=localStorage.getItem('saps.font');if(t)r.setAttribute('data-theme',t);if(f)r.setAttribute('data-font',f);if(localStorage.getItem('saps.wallIcons')==='0')r.classList.add('saps-noicons');if(localStorage.getItem('saps.wallDates')==='0')r.classList.add('saps-nodates');}catch(e){}if(!document.querySelector('meta[name=viewport]')){var m=document.createElement('meta');m.name='viewport';m.content='width=device-width, initial-scale=1';document.head.appendChild(m);}setTimeout(function(){r.classList.remove('saps-loading');},3000);})();</script>
-<link rel="stylesheet" href="web/saps.css?v=7c4a9208">
+<link rel="stylesheet" href="web/saps.css?v=f43e86a4">
 <link rel="alternate" type="application/rss+xml" title="Seattle Area Punk Shows" href="feed.xml">
 </head>
-<body>
-<header>Presales
+<body id="sapsShows">
+<header>Presales + Venues
 <div class="Tickets" style="margin-top:14px; text-align:center; font-size:20px;">
 <a href="https://www.seattleareapunkshows.org" style="color:#00ff04; text-decoration:Bold;">Back to Home Page</a>
 </div>
@@ -94,622 +129,256 @@ img {
 <a href="https://www.seattleareapunkshows.org/calendar.html" style="color:#00ff04; text-decoration:Bold;">Switch to Calendar View</a>
 </div>
 </header>
-<div class="saps-jump" id="venueJump" style="display:none"><select aria-label="Jump to a venue"></select></div>
-<div class="nav saps-cardnav" id="cardNavTop"></div>
-<div class="container">
-
-<div class="card">
-<img class="flyer" src="images/01.01.27%20at%20The%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
-<div class="content">
-<div class="date">January 1st, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.09.27%20at%20Belltown%20Yacht%20Club.jpg" loading="lazy" data-venue="Belltown Yacht Club" alt="Flyer">
-<div class="content">
-<div class="date">January 9th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.09.27%20at%20Vera%20Project%20.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
-<div class="content">
-<div class="date">January 9th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.12.27%20at%20The%20Vera%20Project.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
-<div class="content">
-<div class="date">January 12th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.13.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">January 13th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.14.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
-<div class="content">
-<div class="date">January 14th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.15.27%20at%20Baba%20Yaga%20.jpg" loading="lazy" data-venue="Baba Yaga" alt="Flyer">
-<div class="content">
-<div class="date">January 15th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.15.27%20at%20Belltown%20Yacht%20Club.jpg" loading="lazy" data-venue="Belltown Yacht Club" alt="Flyer">
-<div class="content">
-<div class="date">January 15th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.19.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
-<div class="content">
-<div class="date">January 19th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.21.27%20At%20Rabbit%20Box.jpg" loading="lazy" data-venue="The Rabbit Box" alt="Flyer">
-<div class="content">
-<div class="date">January 21st, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.23.27%20Great%20Falls%2C%20Lana%20Del%20Rabies%2C%20Total%20Power%20Exchange%2C%20Beautiful%20Light%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">January 23rd, 2027</div>
-<div class="headliner">Great Falls</div>
-<div class="lineup">Lana Del Rabies<br>Total Power Exchange<br>Beautiful Light</div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.23.27%20at%20The%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
-<div class="content">
-<div class="date">January 23rd, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.24.27%20At%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">January 24th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.29.27%20Berzerk%2C%20Raging%20Nathans%2C%20Kids%20on%20Fire%2C%20Trash%20Sound%20Conglomerate%20at%20Belltown%20Yacht%20Club.jpg" loading="lazy" data-venue="Belltown Yacht Club" alt="Flyer">
-<div class="content">
-<div class="date">January 29th, 2027</div>
-<div class="headliner">Berzerk</div>
-<div class="lineup">Raging Nathans<br>Kids on Fire<br>Trash Sound Conglomerate</div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.29.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">January 29th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.30.27%20at%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
-<div class="content">
-<div class="date">January 30th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.30.27%20at%20Vera%20Project.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
-<div class="content">
-<div class="date">January 30th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/01.31.27%20at%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
-<div class="content">
-<div class="date">January 31st, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.04.27%20Mr.%20Dinkles%2C%20Chewing%20Gum%2C%20Nogginless.jpg" loading="lazy" data-venue="" alt="Flyer">
-<div class="content">
-<div class="date">February 4th, 2027</div>
-<div class="headliner">Mr. Dinkles</div>
-<div class="lineup">Chewing Gum<br>Nogginless</div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.05.27%20At%20Vera%20Project.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
-<div class="content">
-<div class="date">February 5th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.05.27%20The%20Briefs%2C%20The%20Darts%2C%20The%20Neins%2C%20DJ%20Thirst%20N%20Howl%20at%20Clock%20Out%20Lounge.jpg" loading="lazy" data-venue="Clock Out Lounge" alt="Flyer">
-<div class="content">
-<div class="date">February 5th, 2027</div>
-<div class="headliner">The Briefs</div>
-<div class="lineup">The Darts<br>The Neins<br>DJ Thirst N Howl</div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.06.27%20At%20Clock%20Out%20Lounge.jpg" loading="lazy" data-venue="Clock Out Lounge" alt="Flyer">
-<div class="content">
-<div class="date">February 6th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.06.27%20At%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
-<div class="content">
-<div class="date">February 6th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.06.27%20The%20Briefs%2C%20The%20Darts%2C%20Vic%20Bondi%20%26%20His%20Issues%2C%20Klenow%20at%20Tracyton%20Movie%20House.jpg" loading="lazy" data-venue="Tracyton Movie House" alt="Flyer">
-<div class="content">
-<div class="date">February 6th, 2027</div>
-<div class="headliner">The Briefs</div>
-<div class="lineup">The Darts<br>Vic Bondi & His Issues<br>Klenow</div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.07.27%20Mr.%20Dinkles%2C%20Flesh%20Produce%2C%20Killbuzz%2C%20Beautiful%20Freaks%20at%20The%20Charleston.jpg" loading="lazy" data-venue="The Charleston" alt="Flyer">
-<div class="content">
-<div class="date">February 7th, 2027</div>
-<div class="headliner">Mr. Dinkles</div>
-<div class="lineup">Flesh Produce<br>Killbuzz<br>Beautiful Freaks</div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.12.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">February 12th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.13.27%20at%20Baba%20Yaga.jpg" loading="lazy" data-venue="Baba Yaga" alt="Flyer">
-<div class="content">
-<div class="date">February 13th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.19.27%20At%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">February 19th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.24.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
-<div class="content">
-<div class="date">February 24th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.25.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
-<div class="content">
-<div class="date">February 25th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/02.27.27%20ACEPHALIX%2C%20SULFURIC%20CAUTERY%2C%20BLOOD%20MONOLITH%2C%20PHYSIQUE%2C%20HORSE%20BUTCHER%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">February 27th, 2027</div>
-<div class="headliner">ACEPHALIX</div>
-<div class="lineup">SULFURIC CAUTERY<br>BLOOD MONOLITH<br>PHYSIQUE<br>HORSE BUTCHER</div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/03.01.27%20At%20Baba%20Yaga.jpg" loading="lazy" data-venue="Baba Yaga" alt="Flyer">
-<div class="content">
-<div class="date">March 1st, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/03.05.27%20At%20Clock%20Out%20Lounge.jpg" loading="lazy" data-venue="Clock Out Lounge" alt="Flyer">
-<div class="content">
-<div class="date">March 5th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/03.10.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">March 10th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/03.10.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
-<div class="content">
-<div class="date">March 10th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/03.12.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">March 12th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/03.13.27%20at%20Showbox%20Sodo.jpg" loading="lazy" data-venue="Showbox SoDo" alt="Flyer">
-<div class="content">
-<div class="date">March 13th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/03.14.27%20at%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
-<div class="content">
-<div class="date">March 14th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/03.26.27%20at%20The%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
-<div class="content">
-<div class="date">March 26th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/03.31.27%20at%20Black%20Lodge.jpg" loading="lazy" data-venue="Black Lodge" alt="Flyer">
-<div class="content">
-<div class="date">March 31st, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/04.03.27%20at%20El%20Corazon.jpg" loading="lazy" data-venue="El Corazon" alt="Flyer">
-<div class="content">
-<div class="date">April 3rd, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/04.04.27%20at%20The%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
-<div class="content">
-<div class="date">April 4th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/04.10.27%20at%20The%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
-<div class="content">
-<div class="date">April 10th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/04.15.27%20at%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
-<div class="content">
-<div class="date">April 15th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/04.16.27%20at%20The%20Charleston.jpg" loading="lazy" data-venue="The Charleston" alt="Flyer">
-<div class="content">
-<div class="date">April 16th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/04.20.27%20at%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
-<div class="content">
-<div class="date">April 20th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/04.26.27%20at%20Showbox%20Sodo.jpg" loading="lazy" data-venue="Showbox SoDo" alt="Flyer">
-<div class="content">
-<div class="date">April 26th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/05.08.27%20at%20The%20Vera%20Project.jpg" loading="lazy" data-venue="The Vera Project" alt="Flyer">
-<div class="content">
-<div class="date">May 8th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/05.24.27%20at%20Showbox%20Sodo.jpg" loading="lazy" data-venue="Showbox SoDo" alt="Flyer">
-<div class="content">
-<div class="date">May 24th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/06.09.27%20at%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
-<div class="content">
-<div class="date">June 9th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/09.14.27%20at%20Showbox.jpg" loading="lazy" data-venue="Showbox" alt="Flyer">
-<div class="content">
-<div class="date">September 14th, 2027</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/12.26.26%20At%20Funhouse.jpg" loading="lazy" data-venue="Funhouse" alt="Flyer">
-<div class="content">
-<div class="date">December 26th, 2026</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-<div class="card">
-<img class="flyer" src="images/12.31.26%20At%20Belltown%20Yacht%20Club.jpg" loading="lazy" data-venue="Belltown Yacht Club" alt="Flyer">
-<div class="content">
-<div class="date">December 31st, 2026</div>
-<div class="headliner"></div>
-<div class="lineup"></div>
-
-</div>
-</div>
-
-</div>
-<div class="nav saps-cardnav" id="cardNavBottom"></div>
+<main id="pv" class="saps-panel">
+<div class="pv-pick"><select id="pvPick" aria-label="Show"></select></div>
+<div class="pv-checks">
+<label><input type="checkbox" id="pvNoTix"><span>Show Events Without Ticket Links</span></label>
+<label><input type="checkbox" id="pvAges"><span>All-Ages Events Only</span></label>
+</div>
+<div class="pv-count" id="pvCount" role="status"></div>
+<div class="pv-nav" id="pvNavTop"></div>
+<div id="pvList"></div>
+<div class="pv-nav" id="pvNavEnd"></div>
+</main>
+<noscript>
+<div class="card"><img src="images/12.26.26%20At%20Funhouse.jpg" alt="" loading="lazy">December 26th, 2026 Boydream <a class="ticket" href="https://www.elcorazonseattle.com/shows/boydream-26-dec">Tickets</a></div>
+<div class="card"><img src="images/12.31.26%20At%20Belltown%20Yacht%20Club.jpg" alt="" loading="lazy">December 31st, 2026 New Year&#x27;s Eve Party with Tiger Penis, John Honda <a class="ticket" href="https://app.opendate.io/e/new-year-s-eve-party-with-tiger-penis-john-honda-december-31-2026-816734">Tickets</a></div>
+<div class="card"><img src="images/01.09.27%20at%20Belltown%20Yacht%20Club.jpg" alt="" loading="lazy">January 9th, 2027 The Fall-Outs, The Lavender Flu, Suprrr Powrrr <a class="ticket" href="https://app.opendate.io/e/the-fall-outs-the-lavender-flu-suprrr-powrrr-january-09-2027-801496">Tickets</a></div>
+<div class="card"><img src="images/01.09.27%20at%20Vera%20Project%20.jpg" alt="" loading="lazy">January 9th, 2027 Fear of Horses <a class="ticket" href="https://opendatecal.theveraproject.org/events/fear-of-horses-january-09-2027-791666/">Tickets</a></div>
+<div class="card"><img src="images/01.12.27%20at%20The%20Vera%20Project.jpg" alt="" loading="lazy">January 12th, 2027 Skiimo <a class="ticket" href="https://opendatecal.theveraproject.org/events/skiimo-january-12-2027-759100/">Tickets</a></div>
+<div class="card"><img src="images/01.13.27%20at%20Black%20Lodge.jpg" alt="" loading="lazy">January 13th, 2027 Robo Pumpkin &amp; Women In Peril <a class="ticket" href="https://opendatecal.theveraproject.org/events/robo-pumpkin-women-in-peril-january-13-2027-759090/">Tickets</a></div>
+<div class="card"><img src="images/01.14.27%20at%20El%20Corazon.jpg" alt="" loading="lazy">January 14th, 2027 Mustard Plug <a class="ticket" href="https://www.elcorazonseattle.com/shows/mustard-plug-14-jan">Tickets</a></div>
+<div class="card"><img src="images/01.15.27%20at%20Baba%20Yaga%20.jpg" alt="" loading="lazy">January 15th, 2027 Accused A.D. with Open Veins, Burning Blood, Tachus Inferis and Late Night Shinner <a class="ticket" href="https://www.etix.com/ticket/p/59697166/accused-adwith-open-veinsburning-bloodtachus-inferis-and-late-night-shinner-seattle-baba-yaga">Tickets</a></div>
+<div class="card"><img src="images/01.15.27%20at%20Belltown%20Yacht%20Club.jpg" alt="" loading="lazy">January 15th, 2027 The Zack Static Sect, Once for Kicks, Xray Zeroxx, The Stress Balls <a class="ticket" href="https://app.opendate.io/e/the-zack-static-sect-once-for-kicks-xray-zeroxx-the-stress-balls-january-15-2027-813454">Tickets</a></div>
+<div class="card"><img src="images/01.19.27%20at%20El%20Corazon.jpg" alt="" loading="lazy">January 19th, 2027 An evening with: <a class="ticket" href="https://www.elcorazonseattle.com/shows/black-flag-19-jan">Tickets</a></div>
+<div class="card"><img src="images/01.21.27%20At%20Rabbit%20Box.jpg" alt="" loading="lazy">January 21st, 2027 Stetson Heat Seeker, Discount Girlfriend, &amp; Brat <a class="ticket" href="https://tickets.venuepilot.com/e/stetson-heat-seeker-discount-girlfriend-brat-2027-01-21-the-rabbit-box-theatre-seattle-dbe26f">Tickets</a></div>
+<div class="card"><img src="images/01.23.27%20Great%20Falls%2C%20Lana%20Del%20Rabies%2C%20Total%20Power%20Exchange%2C%20Beautiful%20Light%20at%20Black%20Lodge.jpg" alt="" loading="lazy">January 23rd, 2027 Great Falls, Lana Del Rabies, Total Power Exchange, Beautiful Light <a class="ticket" href="https://opendatecal.theveraproject.org/events/great-falls-record-release-january-23-2027-759101/">Tickets</a></div>
+<div class="card"><img src="images/01.23.27%20at%20The%20Funhouse.jpg" alt="" loading="lazy">January 23rd, 2027 The Metal Mixtape and The Funhouse present <a class="ticket" href="https://www.elcorazonseattle.com/shows/the-wacken-metal-battle-usa-washington-preliminary-round-23-jan">Tickets</a></div>
+<div class="card"><img src="images/01.24.27%20At%20Black%20Lodge.jpg" alt="" loading="lazy">January 24th, 2027 Foxboro <a class="ticket" href="https://opendatecal.theveraproject.org/events/foxboro-january-24-2027-791635/">Tickets</a></div>
+<div class="card"><img src="images/01.29.27%20at%20Belltown%20Yacht%20Club%3B.jpg" alt="" loading="lazy">January 29th, 2027 Berzerk, Raging Nathans, Kids on Fire, Trash Sound Conglomerate <a class="ticket" href="https://app.opendate.io/e/berzerk-raging-nathans-kids-on-fire-trash-sound-conglomerate-january-29-2027-815050">Tickets</a></div>
+<div class="card"><img src="images/01.29.27%20at%20Black%20Lodge.jpg" alt="" loading="lazy">January 29th, 2027 Susquatch Fest <a class="ticket" href="https://opendatecal.theveraproject.org/events/susquatch-fest-january-29-2027-759068/">Tickets</a></div>
+<div class="card"><img src="images/01.30.27%20at%20Vera%20Project.jpg" alt="" loading="lazy">January 30th, 2027 Empty Shell Casing, Since My Beloved, Guilt, Trinity <a class="ticket" href="https://opendatecal.theveraproject.org/events/empty-shell-casing-since-my-beloved-guilt-trinity-january-30-2027-759103/">Tickets</a></div>
+<div class="card"><img src="images/01.31.27%20at%20Funhouse.jpg" alt="" loading="lazy">January 31st, 2027 Saidan - Three Stars Glimmering Between Astral Spacing Tour <a class="ticket" href="https://www.elcorazonseattle.com/shows/saidan-three-stars-glimmering-between-astral-spacing-tour-31-jan">Tickets</a></div>
+<div class="card"><img src="images/02.05.27%20At%20Clockout%20Lounge.jpg" alt="" loading="lazy">February 5th, 2027 The Briefs (Record Release) w/ The Darts, The Neins + DJ Thirst N Howl <a class="ticket" href="https://www.ticketweb.com/event/clock-out-lounge-presents-the-clock-out-lounge-tickets/15117203?theme=clockout">Tickets</a></div>
+<div class="card"><img src="images/02.05.27%20At%20Vera%20Project.jpg" alt="" loading="lazy">February 5th, 2027 Femmes to the Front <a class="ticket" href="https://opendatecal.theveraproject.org/events/femmes-to-the-front-february-05-2027-793161/">Tickets</a></div>
+<div class="card"><img src="images/02.05.27%20at%20Clock%20Out%20Lounge.jpg" alt="" loading="lazy">February 5th, 2027 The Briefs (Record Release) w/ The Darts, The Neins + DJ Thirst N Howl <a class="ticket" href="https://www.ticketweb.com/event/clock-out-lounge-presents-the-clock-out-lounge-tickets/15117203?theme=clockout">Tickets</a></div>
+<div class="card"><img src="images/02.06.27%20At%20Clock%20Out%20Lounge.jpg" alt="" loading="lazy">February 6th, 2027 The Mummies w/ special guests TBA <a class="ticket" href="https://www.ticketweb.com/event/sold-out-clock-out-lounge-clock-out-lounge-tickets/15136713?theme=clockout">Tickets</a></div>
+<div class="card"><img src="images/02.06.27%20At%20El%20Corazon.jpg" alt="" loading="lazy">February 6th, 2027 Haunt Me <a class="ticket" href="https://www.elcorazonseattle.com/shows/haunt-me-07-feb">Tickets</a></div>
+<div class="card"><img src="images/02.07.27%20Mr%20Dinkles%2C%20Flesh%20Produce%2C%20Killbuzz%2C%20Beautiful%20Freaks%20at%20The%20Charleston%3B.jpg" alt="" loading="lazy">February 7th, 2027 Mr Dinkles, Flesh Produce, Killbuzz, Beautiful Freaks <a class="ticket" href="https://www.eventbrite.com/e/mr-dinkles-flesh-produce-killbuzz-beautiful-freaks-tickets-2006477996701">Tickets</a></div>
+<div class="card"><img src="images/02.12.27%20at%20Black%20Lodge.jpg" alt="" loading="lazy">February 12th, 2027 Generacion Suicida <a class="ticket" href="https://opendatecal.theveraproject.org/events/generacion-suicida-february-12-2027-780490/">Tickets</a></div>
+<div class="card"><img src="images/02.13.27%20at%20Baba%20Yaga.jpg" alt="" loading="lazy">February 13th, 2027 Tea Eater (Early Show) <a class="ticket" href="https://www.etix.com/ticket/p/78722296/weep-wave-single-release-wtea-eaterjasno-hate-knife-seattle-baba-yaga">Tickets</a></div>
+<div class="card"><img src="images/02.19.27%20At%20Black%20Lodge.jpg" alt="" loading="lazy">February 19th, 2027 Picket line Release show <a class="ticket" href="https://opendatecal.theveraproject.org/events/picket-line-release-show-february-19-2027-798167/">Tickets</a></div>
+<div class="card"><img src="images/02.24.27%20at%20El%20Corazon.jpg" alt="" loading="lazy">February 24th, 2027 CODEFENDANTS + Jakob Nowell and THE CASTLE <a class="ticket" href="https://www.elcorazonseattle.com/shows/codefendants-jakob-nowell-and-the-castle-24-feb">Tickets</a></div>
+<div class="card"><img src="images/02.25.27%20at%20El%20Corazon.jpg" alt="" loading="lazy">February 25th, 2027 Madball <a class="ticket" href="https://www.elcorazonseattle.com/shows/madball-25-feb">Tickets</a></div>
+<div class="card"><img src="images/02.27.27%20at%20Black%20Lodge%20%281%29.jpg" alt="" loading="lazy">February 27th, 2027 Sulfuric Cautery <a class="ticket" href="https://opendatecal.theveraproject.org/events/sulfuric-cautery-february-27-2027-759047/">Tickets</a></div>
+<div class="card"><img src="images/03.01.27%20At%20Baba%20Yaga.jpg" alt="" loading="lazy">March 1st, 2027 Dying Fetus with Cryptopsy and Gorgasm <a class="ticket" href="https://www.etix.com/ticket/p/55011106/dying-fetus-with-cryptopsy-and-gorgasm-seattle-baba-yaga">Tickets</a></div>
+<div class="card"><img src="images/03.05.27%20At%20Clock%20Out%20Lounge.jpg" alt="" loading="lazy">March 5th, 2027 Knoll w/ Undulation, Smearing <a class="ticket" href="https://www.ticketweb.com/event/clock-out-lounge-presents-knollw-clock-out-lounge-tickets/15085333?theme=clockout">Tickets</a></div>
+<div class="card"><img src="images/03.10.27%20at%20Black%20Lodge.jpg" alt="" loading="lazy">March 10th, 2027 Upon Your Dead Body <a class="ticket" href="https://opendatecal.theveraproject.org/events/upon-your-dead-body-march-10-2027-759084/">Tickets</a></div>
+<div class="card"><img src="images/03.10.27%20at%20El%20Corazon.jpg" alt="" loading="lazy">March 10th, 2027 Boundaries <a class="ticket" href="https://www.elcorazonseattle.com/shows/boundaries-10-mar">Tickets</a></div>
+<div class="card"><img src="images/03.12.27%20at%20Black%20Lodge.jpg" alt="" loading="lazy">March 12th, 2027 The Body/Cel Genesis <a class="ticket" href="https://opendatecal.theveraproject.org/events/the-body-cel-genesis-march-12-2027-792557/">Tickets</a></div>
+<div class="card"><img src="images/03.14.27%20at%20Funhouse.jpg" alt="" loading="lazy">March 14th, 2027 Chamber <a class="ticket" href="https://www.elcorazonseattle.com/shows/chamber-14-mar">Tickets</a></div>
+<div class="card"><img src="images/03.26.27%20at%20The%20Funhouse.jpg" alt="" loading="lazy">March 26th, 2027 Forever Grey <a class="ticket" href="https://www.elcorazonseattle.com/shows/forever-grey-26-mar">Tickets</a></div>
+<div class="card"><img src="images/03.31.27%20at%20Black%20Lodge.jpg" alt="" loading="lazy">March 31st, 2027 Truck Violence <a class="ticket" href="https://opendatecal.theveraproject.org/events/truck-violence-march-31-2027-759073/">Tickets</a></div>
+<div class="card"><img src="images/04.03.27%20at%20El%20Corazon.jpg" alt="" loading="lazy">April 3rd, 2027 Four Year Strong: Rise or Die Trying 25 Year Anniversary Tour <a class="ticket" href="https://www.elcorazonseattle.com/shows/four-year-strong-rise-or-die-trying-25-year-anniversary-tour-03-apr">Tickets</a></div>
+<div class="card"><img src="images/04.16.27%20at%20The%20Charleston.jpg" alt="" loading="lazy">April 16th, 2027 SOULFLY // NAILBOMB // INCITE + guests <a class="ticket" href="https://www.eventbrite.com/e/soulfly-nailbomb-incite-guests-tickets-2007040642590">Tickets</a></div>
+<div class="card"><img src="images/05.08.27%20at%20The%20Vera%20Project.jpg" alt="" loading="lazy">May 8th, 2027 Sister Wife Sex Strike <a class="ticket" href="https://opendatecal.theveraproject.org/events/sister-wife-sex-strike-may-08-2027-759031/">Tickets</a></div>
+</noscript>
 <div id="viewer" class="saps-cardview" onclick="closeViewer()"><img id="viewerImg" alt="Flyer"><div id="viewerInfo"></div></div>
 <script>
+/* Everything this page needs is in it, so the app can also show a saved copy without a connection.
+   Links: #venue=neumos  #saps  and add &all-ages or &no-ticket-links to either (or use them alone). */
 (function(){
-var PER = 20, page = 1, venue = '';
-function all(){ return Array.prototype.slice.call(document.querySelectorAll('.container .card')); }
-function pic(c){ return c.querySelector('img.flyer'); }
-function shown(){ return all().filter(function(c){ return !venue || pic(c).getAttribute('data-venue') === venue; }); }
-function size(){ var w = document.documentElement.clientWidth; document.documentElement.style.setProperty('--sz', window.SAPSApp ? Math.max(1, w / (screen.width || w)) : 1); }
-// the venues that have a show with a ticket link, in A-Z order
-function jump(){
-  var box = document.getElementById('venueJump'), sel = box.firstChild, count = {}, sort = function(n){ return n.toLowerCase().replace(/^the /, ''); };
-  all().forEach(function(c){ var v = pic(c).getAttribute('data-venue'); if (v && c.querySelector('a.ticket')) count[v] = (count[v] || 0) + 1; });
-  var names = Object.keys(count).sort(function(a, b){ return sort(a) < sort(b) ? -1 : 1; });
-  if (venue && !count[venue]) venue = '';
-  box.style.display = names.length ? '' : 'none';
-  sel.innerHTML = '<option value="">Jump to a venue</option>';
-  names.forEach(function(n){ var o = document.createElement('option'); o.value = n; o.textContent = n + ' (' + count[n] + ')'; sel.appendChild(o); });
-  if (venue) sel.options[0].textContent = 'All venues';
-  sel.value = venue;
-  sel.onchange = function(){ venue = sel.value; page = 1; draw(); };
-}
-function fileOf(src){ var s = String(src).split('?')[0]; s = s.slice(s.lastIndexOf('/') + 1); try { return decodeURIComponent(s); } catch (e) { return s; } }
-// a show can have one picture here and another in All Shows: use that one, so a bookmark made here works there too
-function showFile(c){
-  var f = fileOf(pic(c).getAttribute('src')), a = c.querySelector('a.ticket'), t = window.SAPS_TICKETS || {}, u = a && a.getAttribute('href');
-  if (!u || t[f]) return f;
-  return Object.keys(t).filter(function(k){ return t[k] === u && k.slice(0, 8) === f.slice(0, 8); })[0] || f;
-}
-window.SAPS_viewerFiles = function(){ return shown().map(showFile); };
-window.openViewer = function(src){
-  size();
-  var f = fileOf(src), c = shown().filter(function(x){ return showFile(x) === f; })[0], info = document.getElementById('viewerInfo');
-  info.innerHTML = '';
-  if (c) {
-    var a = c.querySelector('a.ticket');
-    if (a) { window.SAPS_TICKETS = window.SAPS_TICKETS || {}; if (!window.SAPS_TICKETS[f]) window.SAPS_TICKETS[f] = a.getAttribute('href'); }
-    ['date', 'headliner', 'lineup'].forEach(function(k){
-      var from = c.querySelector('.content .' + k), d = document.createElement('div');
-      if (!from || !from.textContent.trim()) return;
-      d.className = k; d.textContent = k === 'lineup' ? from.innerHTML.split(/<br>/i).map(function(x){ var t = document.createElement('i'); t.innerHTML = x; return t.textContent; }).join(', ') : from.textContent;
-      info.appendChild(d);
-    });
-  }
-  document.getElementById('viewerImg').src = src;
-  document.getElementById('viewer').style.display = 'flex';
-};
-window.closeViewer = function(){ document.getElementById('viewer').style.display = 'none'; };
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !document.querySelector('dialog[open]')) window.closeViewer(); });
-document.addEventListener('click', function(e){
-  var im = e.target.closest ? e.target.closest('.container .card img.flyer') : null;
-  if (im) window.openViewer('images/' + encodeURIComponent(showFile(im.closest('.card'))));
+var SHOWS = [{"f":"12.26.26 At Funhouse.jpg","d":"December 26th, 2026","b":["Boydream"],"v":"funhouse","u":"https://www.elcorazonseattle.com/shows/boydream-26-dec"},{"f":"12.26.26 No SIgns of Serenity, Demansia, Opus.jpg","d":"December 26th, 2026","b":["No SIgns of Serenity","Demansia","Opus"],"v":"luckyliquor"},{"f":"12.26.26 at QFC.jpg","d":"December 26th, 2026","b":[],"v":"qfc"},{"f":"12.27.26 The War Lovers (NY Street Punk!), Bribed, The Indicted, Nogginless;.jpg","d":"December 27th, 2026","b":["The War Lovers (NY Street Punk!)","Bribed","The Indicted","Nogginless"],"v":"luckyliquor","s":1},{"f":"12.27.26 at Real Art Tacoma.jpg","d":"December 27th, 2026","b":[],"v":"realart"},{"f":"12.28.26 at Sunset Tavern.jpg","d":"December 28th, 2026","b":[],"v":"sunsettavern"},{"f":"12.30.26 at Wild Child.jpg","d":"December 30th, 2026","b":[],"v":"wildchild"},{"f":"12.31.26 At Belltown Yacht Club.jpg","d":"December 31st, 2026","b":["New Year's Eve Party with Tiger Penis","John Honda"],"v":"belltownyachtclub","u":"https://app.opendate.io/e/new-year-s-eve-party-with-tiger-penis-john-honda-december-31-2026-816734"},{"f":"12.31.26 At The Kraken.jpg","d":"December 31st, 2026","b":[],"v":"kraken"},{"f":"12.31.26 In Seattle.jpg","d":"December 31st, 2026","b":[],"v":"","n":"In Seattle"},{"f":"12.31.26 Swamp Ass, Moldavite, DISEASE, + Special Guest.jpg","d":"December 31st, 2026","b":["Swamp Ass","Moldavite","DISEASE","+ Special Guest"],"v":"luckyliquor"},{"f":"12.31.26 at AddABall.jpg","d":"December 31st, 2026","b":[],"v":"addaball"},{"f":"12.31.26 at Real Art Tacoma.jpg","d":"December 31st, 2026","b":[],"v":"realart"},{"f":"01.01.27 In Tacoma.jpg","d":"January 1st, 2027","b":[],"v":"","n":"In Tacoma"},{"f":"01.01.27 at The Showbox.jpg","d":"January 1st, 2027","b":[],"v":"showbox"},{"f":"01.02.27 At The Charleston.jpg","d":"January 2nd, 2027","b":[],"v":"charleston"},{"f":"01.02.27 The Proffits, Schmutzhund, Motorboat, Die Blasting.jpg","d":"January 2nd, 2027","b":["The Proffits","Schmutzhund","Motorboat","Die Blasting"],"v":"luckyliquor"},{"f":"01.02.27 at AddaBall.jpg","d":"January 2nd, 2027","b":[],"v":"addaball"},{"f":"01.02.27 at Chop Suey.jpg","d":"January 2nd, 2027","b":[],"v":"chopsuey"},{"f":"01.02.27 at Substation.jpg","d":"January 2nd, 2027","b":[],"v":"substation"},{"f":"01.03.27 At Axekickers.jpg","d":"January 3rd, 2027","b":[],"v":"axekickers"},{"f":"01.06.27 At Chop Suey.jpg","d":"January 6th, 2027","b":[],"v":"chopsuey"},{"f":"01.07.27 at Barboza.jpg","d":"January 7th, 2027","b":[],"v":"barboza"},{"f":"01.07.27 at Chop Suey.jpg","d":"January 7th, 2027","b":[],"v":"chopsuey"},{"f":"01.07.27 at The Charleston.jpg","d":"January 7th, 2027","b":[],"v":"charleston"},{"f":"01.08.27 Holz, Noceur, Hvlk Hands, Burdend.jpg","d":"January 8th, 2027","b":["Holz","Noceur","Hvlk Hands","Burdend"],"v":"luckyliquor"},{"f":"01.08.27 In Bellingham.jpg","d":"January 8th, 2027","b":[],"v":"","n":"In Bellingham"},{"f":"01.08.27 at Axe Kickers.jpg","d":"January 8th, 2027","b":[],"v":"axekickers"},{"f":"01.08.27 at Dumpster Values.jpg","d":"January 8th, 2027","b":[],"v":"dumpstervalues"},{"f":"01.08.27 at Real Art.jpg","d":"January 8th, 2027","b":[],"v":"realart"},{"f":"01.08.27 at Schwarz.jpg","d":"January 8th, 2027","b":[],"v":"schwarts"},{"f":"01.08.27 at Slims Last Chance.jpg","d":"January 8th, 2027","b":[],"v":"slimslastchance"},{"f":"01.08.27 at The Kraken.jpg","d":"January 8th, 2027","b":[],"v":"kraken"},{"f":"01.08.27 at the Funhouse.jpg","d":"January 8th, 2027","b":[],"v":"funhouse"},{"f":"01.09.27 At Wild Child.jpg","d":"January 9th, 2027","b":[],"v":"wildchild"},{"f":"01.09.27 at Add A Ball.jpg","d":"January 9th, 2027","b":[],"v":"addaball"},{"f":"01.09.27 at Belltown Yacht Club.jpg","d":"January 9th, 2027","b":["The Fall-Outs","The Lavender Flu","Suprrr Powrrr"],"v":"belltownyachtclub","u":"https://app.opendate.io/e/the-fall-outs-the-lavender-flu-suprrr-powrrr-january-09-2027-801496"},{"f":"01.09.27 at The Valley.jpg","d":"January 9th, 2027","b":[],"v":"valley"},{"f":"01.09.27 at Vera Project .jpg","d":"January 9th, 2027","b":["Fear of Horses"],"v":"veraproject","u":"https://opendatecal.theveraproject.org/events/fear-of-horses-january-09-2027-791666/"},{"f":"01.10.27 At Poolhouse.jpg","d":"January 10th, 2027","b":[],"v":"poolhouse"},{"f":"01.10.27 at Real Art Tacoma.jpg","d":"January 10th, 2027","b":[],"v":"realart"},{"f":"01.12.27 at The Vera Project.jpg","d":"January 12th, 2027","b":["Skiimo"],"v":"veraproject","u":"https://opendatecal.theveraproject.org/events/skiimo-january-12-2027-759100/"},{"f":"01.13.27 at Black Lodge.jpg","d":"January 13th, 2027","b":["Robo Pumpkin & Women In Peril"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/robo-pumpkin-women-in-peril-january-13-2027-759090/"},{"f":"01.14.27 at El Corazon.jpg","d":"January 14th, 2027","b":["Mustard Plug"],"v":"elcorazon","u":"https://www.elcorazonseattle.com/shows/mustard-plug-14-jan"},{"f":"01.14.27 at Real Art Tacoma.jpg","d":"January 14th, 2027","b":[],"v":"realart"},{"f":"01.15.27 At MCCOYS.jpg","d":"January 15th, 2027","b":[],"v":"mccoys"},{"f":"01.15.27 At QFC.jpg","d":"January 15th, 2027","b":[],"v":"qfc"},{"f":"01.15.27 At Retro Emporium.jpg","d":"January 15th, 2027","b":[],"v":"retroemporium"},{"f":"01.15.27 at Baba Yaga .jpg","d":"January 15th, 2027","b":["Accused A.D. with Open Veins","Burning Blood","Tachus Inferis and Late Night Shinner"],"v":"babayaga","u":"https://www.etix.com/ticket/p/59697166/accused-adwith-open-veinsburning-bloodtachus-inferis-and-late-night-shinner-seattle-baba-yaga"},{"f":"01.15.27 at Belltown Yacht Club.jpg","d":"January 15th, 2027","b":["The Zack Static Sect","Once for Kicks","Xray Zeroxx","The Stress Balls"],"v":"belltownyachtclub","u":"https://app.opendate.io/e/the-zack-static-sect-once-for-kicks-xray-zeroxx-the-stress-balls-january-15-2027-813454"},{"f":"01.15.27 at Karate Church.jpg","d":"January 15th, 2027","b":[],"v":"karatechurch"},{"f":"01.15.27 at The Kraken.jpg","d":"January 15th, 2027","b":[],"v":"kraken"},{"f":"01.16.27 At Karate Church.jpg","d":"January 16th, 2027","b":[],"v":"karatechurch"},{"f":"01.16.27 At Mccoys.jpg","d":"January 16th, 2027","b":[],"v":"mccoys"},{"f":"01.16.27 Destroy All Humans, Dont Fear The End, Drop The Gun, Withered.jpg","d":"January 16th, 2027","b":["Destroy All Humans","Dont Fear The End","Drop The Gun","Withered"],"v":"luckyliquor"},{"f":"01.16.27 at Real Art.jpg","d":"January 16th, 2027","b":[],"v":"realart"},{"f":"01.16.27 at Substation.jpg","d":"January 16th, 2027","b":[],"v":"substation"},{"f":"01.18.27 At Real Art Tacoma.jpg","d":"January 18th, 2027","b":[],"v":"realart"},{"f":"01.19.27 at El Corazon.jpg","d":"January 19th, 2027","b":["An evening with:"],"v":"elcorazon","u":"https://www.elcorazonseattle.com/shows/black-flag-19-jan"},{"f":"01.21.27 At Rabbit Box.jpg","d":"January 21st, 2027","b":["Stetson Heat Seeker","Discount Girlfriend","& Brat"],"v":"rabbitbox","u":"https://tickets.venuepilot.com/e/stetson-heat-seeker-discount-girlfriend-brat-2027-01-21-the-rabbit-box-theatre-seattle-dbe26f"},{"f":"01.22.27 In Bellingham.jpg","d":"January 22nd, 2027","b":[],"v":"","n":"In Bellingham"},{"f":"01.22.27 at Add a Ball.jpg","d":"January 22nd, 2027","b":[],"v":"addaball"},{"f":"01.22.27 at Central Saloon.jpg","d":"January 22nd, 2027","b":[],"v":"centralsaloon"},{"f":"01.22.27 at Karate Church.jpg","d":"January 22nd, 2027","b":[],"v":"karatechurch"},{"f":"01.23.27 9-5 Hyperfuck, Chuck Vibes, Dazer, Antimxb.jpg","d":"January 23rd, 2027","b":["9-5 Hyperfuck","Chuck Vibes","Dazer","Antimxb"],"v":"luckyliquor"},{"f":"01.23.27 At Central Saloon (1).jpg","d":"January 23rd, 2027","b":[],"v":"centralsaloon"},{"f":"01.23.27 At Le Voyeur.jpg","d":"January 23rd, 2027","b":[],"v":"levoyeur"},{"f":"01.23.27 At The Kraken.jpg","d":"January 23rd, 2027","b":[],"v":"kraken"},{"f":"01.23.27 Great Falls, Lana Del Rabies, Total Power Exchange, Beautiful Light at Black Lodge.jpg","d":"January 23rd, 2027","b":["Great Falls","Lana Del Rabies","Total Power Exchange","Beautiful Light"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/great-falls-record-release-january-23-2027-759101/"},{"f":"01.23.27 In Seattle.jpg","d":"January 23rd, 2027","b":[],"v":"","n":"In Seattle"},{"f":"01.23.27 at Sunset Tavern.jpg","d":"January 23rd, 2027","b":[],"v":"sunsettavern"},{"f":"01.23.27 at The Funhouse.jpg","d":"January 23rd, 2027","b":["The Metal Mixtape and The Funhouse present"],"v":"funhouse","u":"https://www.elcorazonseattle.com/shows/the-wacken-metal-battle-usa-washington-preliminary-round-23-jan"},{"f":"01.24.27 At Black Lodge.jpg","d":"January 24th, 2027","b":["Foxboro"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/foxboro-january-24-2027-791635/"},{"f":"01.24.27 At Vera Project.jpg","d":"January 24th, 2027","b":[],"v":"veraproject"},{"f":"01.29.27 at Belltown Yacht Club;.jpg","d":"January 29th, 2027","b":["Berzerk","Raging Nathans","Kids on Fire","Trash Sound Conglomerate"],"v":"belltownyachtclub","u":"https://app.opendate.io/e/berzerk-raging-nathans-kids-on-fire-trash-sound-conglomerate-january-29-2027-815050","s":1},{"f":"01.29.27 at Black Lodge.jpg","d":"January 29th, 2027","b":["Susquatch Fest"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/susquatch-fest-january-29-2027-759068/"},{"f":"01.29.27 at Central Saloon.jpg","d":"January 29th, 2027","b":[],"v":"centralsaloon"},{"f":"01.29.27 at The Shakedown.jpg","d":"January 29th, 2027","b":[],"v":"shakedown"},{"f":"01.30.27 At Outer Orbit.jpg","d":"January 30th, 2027","b":[],"v":"outerorbit"},{"f":"01.30.27 at Funhouse.jpg","d":"January 30th, 2027","b":[],"v":"funhouse"},{"f":"01.30.27 at Vera Project.jpg","d":"January 30th, 2027","b":["Empty Shell Casing","Since My Beloved","Guilt","Trinity"],"v":"veraproject","u":"https://opendatecal.theveraproject.org/events/empty-shell-casing-since-my-beloved-guilt-trinity-january-30-2027-759103/"},{"f":"01.31.27 At Wild Child.jpg","d":"January 31st, 2027","b":[],"v":"wildchild"},{"f":"01.31.27 at Darrells Tavern.jpg","d":"January 31st, 2027","b":[],"v":"darrellstavern"},{"f":"01.31.27 at Funhouse.jpg","d":"January 31st, 2027","b":["Saidan - Three Stars Glimmering Between Astral Spacing Tour"],"v":"funhouse","u":"https://www.elcorazonseattle.com/shows/saidan-three-stars-glimmering-between-astral-spacing-tour-31-jan"},{"f":"02.03.27 at Sunset Tavern.jpg","d":"February 3rd, 2027","b":[],"v":"sunsettavern"},{"f":"02.04.27 Mr. Dinkles, Chewing Gum, Nogginless;.jpg","d":"February 4th, 2027","b":["Mr. Dinkles","Chewing Gum","Nogginless"],"v":"luckyliquor","s":1},{"f":"02.05.27 At Clockout Lounge.jpg","d":"February 5th, 2027","b":["The Briefs (Record Release) w/ The Darts","The Neins + DJ Thirst N Howl"],"v":"clockoutlounge","u":"https://www.ticketweb.com/event/clock-out-lounge-presents-the-clock-out-lounge-tickets/15117203?theme=clockout"},{"f":"02.05.27 At Vera Project.jpg","d":"February 5th, 2027","b":["Femmes to the Front"],"v":"veraproject","u":"https://opendatecal.theveraproject.org/events/femmes-to-the-front-february-05-2027-793161/"},{"f":"02.05.27 at Addaball.jpg","d":"February 5th, 2027","b":[],"v":"addaball"},{"f":"02.05.27 at Clock Out Lounge.jpg","d":"February 5th, 2027","b":["The Briefs (Record Release) w/ The Darts","The Neins + DJ Thirst N Howl"],"v":"clockoutlounge","u":"https://www.ticketweb.com/event/clock-out-lounge-presents-the-clock-out-lounge-tickets/15117203?theme=clockout"},{"f":"02.06.27 At Clock Out Lounge.jpg","d":"February 6th, 2027","b":["The Mummies w/ special guests TBA"],"v":"clockoutlounge","u":"https://www.ticketweb.com/event/sold-out-clock-out-lounge-clock-out-lounge-tickets/15136713?theme=clockout"},{"f":"02.06.27 At El Corazon.jpg","d":"February 6th, 2027","b":["Haunt Me"],"v":"elcorazon","u":"https://www.elcorazonseattle.com/shows/haunt-me-07-feb"},{"f":"02.06.27 At Tracyton Movie House (2).jpg","d":"February 6th, 2027","b":["The Briefs","The Darts","Vic Bondi & His Issues","Klenow"],"v":"tracytonmoviehouse"},{"f":"02.06.27 Sick Moranis (EP Release!), Sh!tomato, Gailwolf, Red Humor.jpg","d":"February 6th, 2027","b":["Sick Moranis (EP Release!)","Sh!tomato","Gailwolf","Red Humor"],"v":"luckyliquor"},{"f":"02.06.27 at Central Saloon.jpg","d":"February 6th, 2027","b":[],"v":"centralsaloon"},{"f":"02.06.27 at Tracyton Movie House.jpg","d":"February 6th, 2027","b":["The Briefs","The Darts","Vic Bondi & His Issues","Klenow"],"v":"tracytonmoviehouse"},{"f":"02.07.27 Mr Dinkles, Flesh Produce, Killbuzz, Beautiful Freaks at The Charleston;.jpg","d":"February 7th, 2027","b":["Mr Dinkles","Flesh Produce","Killbuzz","Beautiful Freaks"],"v":"charleston","u":"https://www.eventbrite.com/e/mr-dinkles-flesh-produce-killbuzz-beautiful-freaks-tickets-2006477996701","s":1},{"f":"02.08.27 At Wild Child (2).jpg","d":"February 8th, 2027","b":[],"v":"wildchild"},{"f":"02.12.27 at Black Lodge.jpg","d":"February 12th, 2027","b":["Generacion Suicida"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/generacion-suicida-february-12-2027-780490/"},{"f":"02.13.27 In Bellingham.jpg","d":"February 13th, 2027","b":[],"v":"","n":"In Bellingham"},{"f":"02.13.27 at Baba Yaga.jpg","d":"February 13th, 2027","b":["Tea Eater (Early Show)"],"v":"babayaga","u":"https://www.etix.com/ticket/p/78722296/weep-wave-single-release-wtea-eaterjasno-hate-knife-seattle-baba-yaga"},{"f":"02.13.27 at Chop Suey.jpg","d":"February 13th, 2027","b":[],"v":"chopsuey"},{"f":"02.19.27 At Black Lodge.jpg","d":"February 19th, 2027","b":["Picket line Release show"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/picket-line-release-show-february-19-2027-798167/"},{"f":"02.20.27 at Darrells Tavern.jpg","d":"February 20th, 2027","b":[],"v":"darrellstavern"},{"f":"02.20.27 at Manette Saloon.jpg","d":"February 20th, 2027","b":[],"v":"manettesaloon"},{"f":"02.20.27 at Neptune.jpg","d":"February 20th, 2027","b":[],"v":"neptune"},{"f":"02.20.27 at central saloon.jpg","d":"February 20th, 2027","b":[],"v":"centralsaloon"},{"f":"02.23.27 at Tractor Tavern.jpg","d":"February 23rd, 2027","b":[],"v":"tractortavern"},{"f":"02.24.27 at El Corazon.jpg","d":"February 24th, 2027","b":["CODEFENDANTS + Jakob Nowell and THE CASTLE"],"v":"elcorazon","u":"https://www.elcorazonseattle.com/shows/codefendants-jakob-nowell-and-the-castle-24-feb"},{"f":"02.25.27 at El Corazon.jpg","d":"February 25th, 2027","b":["Madball"],"v":"elcorazon","u":"https://www.elcorazonseattle.com/shows/madball-25-feb"},{"f":"02.26.27 At Central Saloon.jpg","d":"February 26th, 2027","b":[],"v":"centralsaloon"},{"f":"02.26.27 At Real Art.jpg","d":"February 26th, 2027","b":[],"v":"realart"},{"f":"02.26.27 in Seattle.jpg","d":"February 26th, 2027","b":[],"v":"","n":"in Seattle"},{"f":"02.27.27 at Black Lodge (1).jpg","d":"February 27th, 2027","b":["Sulfuric Cautery"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/sulfuric-cautery-february-27-2027-759047/"},{"f":"02.28.27 At Airport Tavern.jpg","d":"February 28th, 2027","b":[],"v":"airporttavern"},{"f":"03.01.27 At Baba Yaga.jpg","d":"March 1st, 2027","b":["Dying Fetus with Cryptopsy and Gorgasm"],"v":"babayaga","u":"https://www.etix.com/ticket/p/55011106/dying-fetus-with-cryptopsy-and-gorgasm-seattle-baba-yaga"},{"f":"03.05.27 At Clock Out Lounge.jpg","d":"March 5th, 2027","b":["Knoll w/ Undulation","Smearing"],"v":"clockoutlounge","u":"https://www.ticketweb.com/event/clock-out-lounge-presents-knollw-clock-out-lounge-tickets/15085333?theme=clockout"},{"f":"03.06.27 at Addaball.jpg","d":"March 6th, 2027","b":[],"v":"addaball"},{"f":"03.10.27 at Black Lodge.jpg","d":"March 10th, 2027","b":["Upon Your Dead Body"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/upon-your-dead-body-march-10-2027-759084/"},{"f":"03.10.27 at El Corazon.jpg","d":"March 10th, 2027","b":["Boundaries"],"v":"elcorazon","u":"https://www.elcorazonseattle.com/shows/boundaries-10-mar"},{"f":"03.12.27 at Black Lodge.jpg","d":"March 12th, 2027","b":["The Body/Cel Genesis"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/the-body-cel-genesis-march-12-2027-792557/"},{"f":"03.13.27 at Showbox Sodo.jpg","d":"March 13th, 2027","b":[],"v":"showboxsodo"},{"f":"03.14.27 at Funhouse.jpg","d":"March 14th, 2027","b":["Chamber"],"v":"funhouse","u":"https://www.elcorazonseattle.com/shows/chamber-14-mar"},{"f":"03.15.27 at QFC.jpg","d":"March 15th, 2027","b":[],"v":"qfc"},{"f":"03.17.27 in Seattle.jpg","d":"March 17th, 2027","b":[],"v":"","n":"in Seattle"},{"f":"03.24.27 at The Shakedown.jpg","d":"March 24th, 2027","b":[],"v":"shakedown"},{"f":"03.26.27 at Substation.jpg","d":"March 26th, 2027","b":[],"v":"substation"},{"f":"03.26.27 at The Funhouse.jpg","d":"March 26th, 2027","b":["Forever Grey"],"v":"funhouse","u":"https://www.elcorazonseattle.com/shows/forever-grey-26-mar"},{"f":"03.27.27 At Blue Moon.jpg","d":"March 27th, 2027","b":[],"v":"bluemoon"},{"f":"03.31.27 At Substation.jpg","d":"March 31st, 2027","b":[],"v":"substation"},{"f":"03.31.27 at Black Lodge.jpg","d":"March 31st, 2027","b":["Truck Violence"],"v":"blacklodge","u":"https://opendatecal.theveraproject.org/events/truck-violence-march-31-2027-759073/"},{"f":"04.02.27 at Neumos.jpg","d":"April 2nd, 2027","b":[],"v":"neumos"},{"f":"04.03.27 at El Corazon.jpg","d":"April 3rd, 2027","b":["Four Year Strong: Rise or Die Trying 25 Year Anniversary Tour"],"v":"elcorazon","u":"https://www.elcorazonseattle.com/shows/four-year-strong-rise-or-die-trying-25-year-anniversary-tour-03-apr"},{"f":"04.04.27 at The Showbox.jpg","d":"April 4th, 2027","b":[],"v":"showbox"},{"f":"04.07.27 at Vera Project.jpg","d":"April 7th, 2027","b":[],"v":"veraproject"},{"f":"04.09.27 at Neptune Theater.jpg","d":"April 9th, 2027","b":[],"v":"neptune"},{"f":"04.10.27 at The Showbox.jpg","d":"April 10th, 2027","b":[],"v":"showbox"},{"f":"04.14.27 in Tacoma.jpg","d":"April 14th, 2027","b":[],"v":"","n":"in Tacoma"},{"f":"04.15.27 at Showbox.jpg","d":"April 15th, 2027","b":[],"v":"showbox"},{"f":"04.16.27 at The Charleston.jpg","d":"April 16th, 2027","b":["SOULFLY // NAILBOMB // INCITE + guests"],"v":"charleston","u":"https://www.eventbrite.com/e/soulfly-nailbomb-incite-guests-tickets-2007040642590"},{"f":"04.17.27 at The Paramount.jpg","d":"April 17th, 2027","b":[],"v":"paramount"},{"f":"04.20.27 at Showbox.jpg","d":"April 20th, 2027","b":[],"v":"showbox"},{"f":"04.25.27 at Real Art.jpg","d":"April 25th, 2027","b":[],"v":"realart"},{"f":"04.26.27 at Showbox Sodo.jpg","d":"April 26th, 2027","b":[],"v":"showboxsodo"},{"f":"05.06.27 at Neumos.jpg","d":"May 6th, 2027","b":[],"v":"neumos"},{"f":"05.07.27 At The Crocodile.jpg","d":"May 7th, 2027","b":[],"v":"crocodile"},{"f":"05.08.27 at The Vera Project.jpg","d":"May 8th, 2027","b":["Sister Wife Sex Strike"],"v":"veraproject","u":"https://opendatecal.theveraproject.org/events/sister-wife-sex-strike-may-08-2027-759031/"},{"f":"05.22.27 in Auburn.jpg","d":"May 22nd, 2027","b":[],"v":"whiteriveramphitheatre"},{"f":"05.24.27 at Showbox Sodo.jpg","d":"May 24th, 2027","b":[],"v":"showboxsodo"},{"f":"05.28.27 In Seattle.jpg","d":"May 28th, 2027","b":[],"v":"","n":"In Seattle"},{"f":"05.28.27 in Auburn.jpg","d":"May 28th, 2027","b":[],"v":"whiteriveramphitheatre"},{"f":"06.09.27 at Showbox.jpg","d":"June 9th, 2027","b":[],"v":"showbox"},{"f":"08.25.27 in Seattle.jpg","d":"August 25th, 2027","b":[],"v":"","n":"in Seattle"},{"f":"09.14.27 at Showbox.jpg","d":"September 14th, 2027","b":[],"v":"showbox"}], CITIES = [{"city":"Seattle","venues":[{"name":"AddABall","aliases":["Add a Ball"],"allAges":"no","address":"315 N 36th St","website":"http://add-a-ball.com/","instagram":"https://www.instagram.com/addaball/","contact":"mailto:addaballbooking@gmail.com"},{"name":"Axe Kickers","aliases":[],"allAges":"no","address":"10843 1st Ave S","website":"https://www.axekickers.com/","instagram":"https://www.instagram.com/axekickers/","contact":"https://www.axekickers.com/book-a-gig"},{"name":"Baba Yaga","aliases":[],"allAges":"sometimes","address":"124 S Washington St","website":"https://babayagaseattle.com/events","instagram":"https://www.instagram.com/babayagaseattle/","contact":"mailto:ryan@babayagaseattle.com"},{"name":"Barboza","aliases":[],"allAges":"no","address":"925 E Pike St (downstairs from Neumos)","website":"https://thebarboza.com/","instagram":"https://www.instagram.com/barboza206","contact":"https://www.thebarboza.com/contact"},{"name":"Basecamp","aliases":[],"allAges":"yes","address":"2407 1st Ave S","website":"https://www.basecamp206.com/","instagram":"https://www.instagram.com/base.camp.studios","contact":""},{"name":"Belltown Yacht Club","aliases":[],"allAges":"no","address":"2320 1st Ave","website":"https://screwdriverbar.com/byc","instagram":"https://www.instagram.com/bycseattle","contact":"mailto:raven@bycseattle.com"},{"name":"Black Lodge","aliases":[],"allAges":"yes","address":"429 Eastlake Ave E","website":"https://theveraproject.org/blacklodge/","instagram":"https://www.instagram.com/blk.ldg.sea","contact":"mailto:booking@theveraproject.org"},{"name":"Blue Moon","aliases":["Blue Moon Tavern"],"allAges":"no","address":"712 NE 45th St","website":"https://www.thebluemoonseattle.com/","instagram":"https://www.instagram.com/bluemoonseattle","contact":"mailto:bluemoonseattle@gmail.com"},{"name":"Captain Blacks","aliases":[],"allAges":"no","address":"129 Belmont Ave E","website":"https://www.captainblacks.com/","instagram":"https://www.instagram.com/captainblacks206/","contact":"mailto:info@captainblacks.com"},{"name":"Central Saloon","aliases":[],"allAges":"no","address":"207 1st Ave S","website":"https://centralsaloon.com/","instagram":"https://www.instagram.com/centralsaloon","contact":"mailto:booking@centralsaloon.com"},{"name":"Cha Cha","aliases":["Cha-Cha Lounge","Cha Cha Lounge","Cha-Cha"],"allAges":"no","address":"1013 E Pike St","website":"https://chachaloungeseattle.com/about.php","instagram":"https://www.instagram.com/chachalounge/","contact":"mailto:chachalounge666@gmail.com"},{"name":"The Chairmans Spot","aliases":["Chairmans Spot","Chairmans"],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"","contact":""},{"name":"Chop Suey","aliases":[],"allAges":"no","address":"1325 E Madison St","website":"https://chopsuey.com/","instagram":"","contact":"mailto:booking@chopsuey.com"},{"name":"Climate Pledge","aliases":["Climate Pledge Arena"],"allAges":"no","address":"334 1st Ave N","website":"https://climatepledgearena.com/","instagram":"https://www.instagram.com/ClimatePledgeArena/","contact":"https://climatepledgearena.com/private-events/"},{"name":"Clock Out Lounge","aliases":[],"allAges":"no","address":"4864 Beacon Ave S","website":"https://www.clockoutlounge.com/","instagram":"https://www.instagram.com/clockoutlounge/","contact":"mailto:booking@clockoutlounge.com"},{"name":"The Clubhouse","aliases":[],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"https://www.instagram.com/officialfanclubfanclub/","contact":""},{"name":"Conor Byrne Pub","aliases":["Conor Byrne"],"allAges":"no","address":"5140 Ballard Ave NW","website":"https://www.conorbyrnepub.com/","instagram":"http://instagram.com/conorbyrnepub","contact":"mailto:info@conorbyrnecoop.org"},{"name":"The Crocodile","aliases":[],"allAges":"no","address":"2505 1st Ave","website":"https://www.thecrocodile.com/","instagram":"https://www.instagram.com/thecrocodileseattle/","contact":"mailto:info@thecrocodile.com"},{"name":"Darrells Tavern","aliases":["Darrells","Darrell's Tavern"],"allAges":"no","address":"18041 Aurora Ave N","website":"https://darrellstavern.com","instagram":"https://www.instagram.com/darrellstavern/","contact":"mailto:darrellstavern@live.com"},{"name":"Dracs Castle","aliases":[],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"https://www.instagram.com/dracs_castle/","contact":""},{"name":"Easy Street Records","aliases":["Easy Street"],"allAges":"yes","address":"4559 California Ave SW","website":"https://www.easystreetonline.com/","instagram":"https://www.instagram.com/easystreetrecords","contact":"mailto:info@easystreetonline.com"},{"name":"El Corazon","aliases":[],"allAges":"sometimes","address":"109 Eastlake Ave E","website":"https://www.elcorazonseattle.com/","instagram":"https://www.instagram.com/elcorazonseattle/","contact":"mailto:info@elcorazonseattle.com"},{"name":"Evil House","aliases":["Evilhouse"],"allAges":"no","address":"Ask A Punk","website":"","instagram":"https://www.instagram.com/evilhouse/","contact":""},{"name":"Fast Fashion","aliases":[],"allAges":"no","address":"1723 1st Ave S","website":"","instagram":"https://www.instagram.com/fastfashionbeer","contact":""},{"name":"Funhouse","aliases":[],"allAges":"sometimes","address":"109 Eastlake Ave E","website":"https://www.elcorazonseattle.com/","instagram":"https://www.instagram.com/funhouseseattle/","contact":"mailto:info@elcorazonseattle.com"},{"name":"Georgetown Records","aliases":[],"allAges":"yes","address":"1201 S Vale St","website":"http://www.georgetownrecords.net/","instagram":"https://www.instagram.com/georgetown_records","contact":"mailto:georgetownrecords@yahoo.com"},{"name":"GLC","aliases":[],"allAges":"no","address":"5501 Airport Way S","website":"https://glcseattle.com/","instagram":"https://www.instagram.com/glcseattle/","contact":""},{"name":"Jupiter","aliases":["Jupiter Bar"],"allAges":"no","address":"2126 2nd Ave","website":"https://www.jupiterbarseattle.com/","instagram":"https://www.instagram.com/jupiterseattle","contact":""},{"name":"The Kraken","aliases":["Kraken Bar"],"allAges":"no","address":"5828 Roosevelt Way NE","website":"","instagram":"https://www.instagram.com/the.kraken.seattle","contact":"mailto:krakenseattle@gmail.com"},{"name":"Lucky Liquor","aliases":[],"allAges":"yes","address":"10325 E Marginal Way S","website":"https://www.luckyliquor.online/","instagram":"https://instagram.com/lucky_liquor","contact":"mailto:luckyliquorbooking@gmail.com"},{"name":"The Mountain Room","aliases":["Mountain Room"],"allAges":"no","address":"3100 Airport Way S","website":"https://www.themountainroomseattle.com/booking","instagram":"https://instagram.com/mountainroom.seattle","contact":"mailto:melinda@themountainroomseattle.com"},{"name":"Monkey Pub","aliases":[],"allAges":"no","address":"5305 Roosevelt Way NE","website":"","instagram":"","contact":""},{"name":"Nectar Lounge","aliases":["Nectar"],"allAges":"no","address":"412 N 36th St","website":"https://www.nectarlounge.com/","instagram":"https://www.instagram.com/nectarlounge/","contact":"https://nectarlounge.com/contact/"},{"name":"The Neptune","aliases":["Neptune Theater","Neptune Theatre"],"allAges":"no","address":"1303 NE 45th St","website":"https://www.stgpresents.org/venues/neptune-theatre","instagram":"https://www.instagram.com/stgpresents","contact":"https://www.stgpresents.org/stg-venues/theatre-rentals/"},{"name":"Neumos","aliases":[],"allAges":"no","address":"925 E Pike St","website":"https://www.neumos.com/","instagram":"https://www.instagram.com/neumos_","contact":"https://www.neumos.com/contact"},{"name":"Orient Express","aliases":[],"allAges":"no","address":"2963 4th Ave S","website":"","instagram":"","contact":""},{"name":"The Paramount","aliases":["Paramount Theatre","Paramount Theater"],"allAges":"no","address":"911 Pine St","website":"https://www.stgpresents.org/venues/paramount-theatre","instagram":"https://instagram.com/stgpresents","contact":"https://www.stgpresents.org/stg-venues/theatre-rentals/"},{"name":"QFC","aliases":[],"allAges":"yes","address":"416 15th Ave E","website":"https://www.punkrockfleamarketseattle.com/pages/quality-flea-center","instagram":"https://www.instagram.com/qualityfleacenter/","contact":"mailto:prfleamarket@gmail.com"},{"name":"The Rabbit Box","aliases":["Rabbit Box Theatre","Rabbit Box Theater"],"allAges":"no","address":"94 Pike St","website":"https://www.therabbitboxseattle.com/events","instagram":"https://www.instagram.com/rabbitboxtheatre","contact":"mailto:booking@rabbitboxtheatre.com"},{"name":"Rack Shack","aliases":["Rackshack"],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"","contact":""},{"name":"The Rowboat","aliases":[],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"","contact":""},{"name":"The Shoebox","aliases":[],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"","contact":""},{"name":"Showbox","aliases":["sb","The Showbox at the Market"],"allAges":"no","address":"1426 1st Ave","website":"https://www.showboxpresents.com/","instagram":"http://www.instagram.com/showbox","contact":"https://www.showboxpresents.com/plan-your-visit/booking"},{"name":"Showbox SoDo","aliases":[],"allAges":"no","address":"1700 1st Ave S","website":"https://www.showboxpresents.com/","instagram":"http://www.instagram.com/showbox","contact":"https://www.showboxpresents.com/plan-your-visit/booking"},{"name":"SIFF Film Center","aliases":["SIFF"],"allAges":"yes","address":"2100 4th Ave","website":"https://www.siff.net/cinema/cinema-venues/siff-film-center","instagram":"https://www.instagram.com/siffnews/","contact":"https://www.siff.net/cinema/venue-rentals"},{"name":"Slims Last Chance","aliases":["Slims"],"allAges":"no","address":"5606 1st Ave S","website":"https://www.slimslastchance.com/","instagram":"https://www.instagram.com/slcsaloon/","contact":"mailto:slimslastchancebooking@gmail.com"},{"name":"Substation","aliases":[],"allAges":"no","address":"645 NW 45th St","website":"https://www.substationseattle.com/","instagram":"https://www.instagram.com/substation.seattle/","contact":"https://substationseattle.com/contact"},{"name":"Sunset Tavern","aliases":["Sunset"],"allAges":"no","address":"5433 Ballard Ave NW","website":"https://sunsettavern.com/","instagram":"https://www.instagram.com/thesunsettavern/","contact":"mailto:booking@sunsettavern.com"},{"name":"Tractor Tavern","aliases":["Tractor"],"allAges":"no","address":"5213 Ballard Ave NW","website":"https://tractortavern.com/","instagram":"https://www.instagram.com/tractortavern/","contact":"https://tractortavern.com/booking/"},{"name":"The Vera Project","aliases":["Vera"],"allAges":"yes","address":"305 Harrison St (Seattle Center)","website":"https://theveraproject.org/","instagram":"https://www.instagram.com/veraproject","contact":"mailto:booking@theveraproject.org"},{"name":"Woodland Park Theatre","aliases":["Woodland Park","Woodland Park Theater"],"allAges":"no","address":"608 NW 65th St","website":"","instagram":"","contact":""},{"name":"Xorbos Lounge","aliases":["Xorbos"],"allAges":"no","address":"Inside Jupiter Bar at 2126 2nd Ave Ste A","website":"https://www.jupiterbarseattle.com/reservations","instagram":"https://www.instagram.com/jupiterseattle","contact":""}]},{"city":"Everett","venues":[{"name":"Lucky Dime","aliases":[],"allAges":"no","address":"1618 Hewitt Ave","website":"https://www.luckydimewa.com/events","instagram":"https://www.instagram.com/luckydime.wa","contact":"mailto:luckydimebooking@gmail.com"},{"name":"Poolhouse","aliases":["Pool House"],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"https://www.instagram.com/poolhouseeverett/","contact":""}]},{"city":"Tacoma","venues":[{"name":"Andromeda House","aliases":["Andromeda"],"allAges":"no","address":"Ask A Punk","website":"","instagram":"","contact":""},{"name":"Church Cantina","aliases":[],"allAges":"no","address":"5240 S Tacoma Way","website":"https://thechurchcantina.com/","instagram":"https://www.instagram.com/thechurchcantina/","contact":"mailto:churchcantinaevents@gmail.com"},{"name":"Gravel Pit","aliases":[],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"https://www.instagram.com/gravelpittacoma/","contact":""},{"name":"Opalescent Cyclery","aliases":["Opalescent"],"allAges":"yes","address":"814 6th Ave","website":"https://www.opalescentcyclery.com/","instagram":"","contact":"https://www.opalescentcyclery.com/articles/email-us-pg199.htm"},{"name":"Outer Orbit","aliases":["Outer Orbit Arcade"],"allAges":"yes","address":"5214 S Tacoma Way","website":"","instagram":"https://www.instagram.com/outerorbitarcadetacoma/","contact":""},{"name":"Rat House","aliases":[],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"https://www.instagram.com/rat_house_tacoma/","contact":""},{"name":"Airport Tavern","aliases":[],"allAges":"no","address":"5406 S Tacoma Way","website":"https://airporttavern.com/","instagram":"https://www.instagram.com/airporttav/","contact":"mailto:booking@airporttavern.com"},{"name":"Real Art","aliases":["Real Art Tacoma"],"allAges":"yes","address":"5412 S Tacoma Way","website":"https://www.realarttacoma.com/","instagram":"http://www.instagram.com/realarttacoma","contact":"mailto:booking@realarttacoma.com"},{"name":"Slice of Life","aliases":[],"allAges":"no","address":"8045 Pacific Ave","website":"https://www.sliceoflifepizzatac.com/","instagram":"https://www.instagram.com/soflpizzeria/","contact":"mailto:sliceoflife253@gmail.com"},{"name":"The Valley","aliases":[],"allAges":"no","address":"1206 Puyallup Ave","website":"https://www.thevalleytacoma.com/","instagram":"http://instagram.com/thevalleytacoma","contact":"mailto:info@thevalleytacoma.com"}]},{"city":"Olympia","venues":[{"name":"Capitol Backstage","aliases":[],"allAges":"no","address":"206 5th Ave SE","website":"","instagram":"","contact":""},{"name":"The Crypt","aliases":[],"allAges":"no","address":"421 4th Ave E","website":"https://www.thecryptbar.com/","instagram":"https://www.instagram.com/cryptatropa_shows/","contact":"mailto:booking@thecryptbar.com"},{"name":"Dumpster Values","aliases":[],"allAges":"yes","address":"302 4th Ave E","website":"","instagram":"https://www.instagram.com/dumpstervaluescollective/","contact":""},{"name":"Le Voyeur","aliases":[],"allAges":"yes","address":"404 4th Ave E","website":"http://www.levoyeurolympia.com/","instagram":"","contact":"mailto:voyeurbooking@gmail.com"},{"name":"McCoys","aliases":[],"allAges":"no","address":"418 4th Ave E","website":"","instagram":"https://www.instagram.com/mccoyscavern","contact":"mailto:mccoysbooking@gmail.com"},{"name":"The Mortuary","aliases":[],"allAges":"yes","address":"414 Franklin St SE","website":"","instagram":"https://www.instagram.com/olymortuary","contact":"mailto:olymortuary@gmail.com"},{"name":"Old School Pizza","aliases":["Old School Pizzeria"],"allAges":"yes","address":"108 Franklin St NE","website":"https://www.oldschool-pizzeria.com/","instagram":"https://www.instagram.com/old_schoolpizzeria","contact":""},{"name":"Rhythms Coffee","aliases":["Rhythm's Coffee","Rhythms Cafe","Rhythms"],"allAges":"yes","address":"210 4th Ave W","website":"https://rhythms-coffee.com/","instagram":"https://www.instagram.com/rhythmscoffeeolympia/","contact":"mailto:info@rhythms-coffee.com"},{"name":"Schwart's","aliases":["Schwartz","Schwarz","Schwarts"],"allAges":"no","address":"124 4th Ave E","website":"https://www.sfsbakery.com/providing-good-taste-for-7-generations/schwartzs/","instagram":"https://www.instagram.com/schwartzsolympia/","contact":""},{"name":"Wild Child","aliases":[],"allAges":"yes","address":"414 4th Ave E","website":"https://wildchildolympia.com/","instagram":"https://www.instagram.com/wildchildolympia/","contact":"mailto:wildchildtaps@gmail.com"}]},{"city":"Bellingham","venues":[{"name":"The Cave","aliases":[],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"","contact":""},{"name":"Karate Church","aliases":[],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"https://www.instagram.com/karatechurch/","contact":"mailto:karatechurchproject@gmail.com"},{"name":"Makeshift","aliases":[],"allAges":"yes","address":"306 Flora St","website":"https://makeshiftartspace.org/","instagram":"https://www.instagram.com/make.shiftartspace/","contact":"mailto:events@makeshiftartspace.org"},{"name":"Ritual Records","aliases":[],"allAges":"yes","address":"115 E Magnolia St","website":"","instagram":"https://www.instagram.com/ritualrecordsbham/","contact":""},{"name":"The Shakedown","aliases":[],"allAges":"yes","address":"1212 N State St","website":"https://www.shakedownbellingham.com/","instagram":"https://www.instagram.com/shakedownbham","contact":"mailto:info@shakedownbellingham.com"}]},{"city":"Bremerton","venues":[{"name":"The Charleston","aliases":[],"allAges":"yes","address":"333 N Callow","website":"https://thecharleston333.com","instagram":"https://www.instagram.com/thecharleston333/","contact":"mailto:thecharleston333@yahoo.com"},{"name":"Manette Saloon","aliases":[],"allAges":"no","address":"2113 E 11th St","website":"","instagram":"https://www.instagram.com/manettesaloon/","contact":""},{"name":"Tracyton Movie House","aliases":[],"allAges":"no","address":"1520 NE Riddell Rd","website":"https://www.tracytonmoviehouse.com/","instagram":"https://www.instagram.com/tracytonmoviehouse/","contact":"https://www.tracytonmoviehouse.com/contact-us"}]},{"city":"Des Moines","venues":[{"name":"The Landing Strip","aliases":["Landing Strip"],"allAges":"yes","address":"Ask A Punk","website":"","instagram":"https://www.instagram.com/landingstripsea/","contact":""}]},{"city":"Kent","venues":[{"name":"Retro Emporium","aliases":["Retro Emporium Kent"],"allAges":"yes","address":"328 W Meeker St","website":"","instagram":"https://www.instagram.com/retroemporiumkent/","contact":""}]},{"city":"Auburn","venues":[{"name":"White River Amphitheatre","aliases":["White River Amphitheater","White River Amp","White River"],"inCity":true,"allAges":"yes","address":"40601 Auburn Enumclaw Rd SE","website":"https://www.whiteriveramphitheatre.com/shows","instagram":"https://www.instagram.com/whiteriveramp/","contact":"mailto:wrareceptionist@livenation.com","lat":47.2375,"lng":-122.11194}]}], PER = 10;
+var $ = function(i){ return document.getElementById(i); }, APP = window.SAPSApp, page = 1, listed = [];
+var pick = '', noTix = false, ages = false;      // pick: '' = all venues, 'saps', a venue's key, or 'other'
+var byKey = {}, order = {}, n = 0;
+function key(s){ return String(s || '').toLowerCase().trim().replace(/^the\s+/, '').replace(/[^a-z0-9]/g, ''); }
+CITIES.forEach(function(c){
+  c.venues.slice().sort(function(a, b){ return key(a.name) < key(b.name) ? -1 : 1; }).forEach(function(v){
+    v.city = c.city; v.key = key(v.name); order[v.key] = n++; byKey[v.key] = v;
+    (v.aliases || []).forEach(function(a){ if (!byKey[key(a)]) byKey[key(a)] = v; });
+  });
 });
-if (window.SAPSApp) document.getElementById('viewerImg').addEventListener('click', function(e){      // the website's own menu script does this there
-  e.stopPropagation();
-  var r = this.getBoundingClientRect(), list = window.SAPS_viewerFiles(), i = list.indexOf(fileOf(this.src)) + (e.clientX - r.left < r.width / 2 ? -1 : 1);
-  if (i >= 0 && i < list.length) window.openViewer('images/' + encodeURIComponent(list[i]));
-});
-function draw(){
-  size(); jump();
-  all().forEach(function(c){ c.style.display = 'none'; });
-  var cards = shown();
-  var pages = Math.max(1, Math.ceil(cards.length / PER));
-  if (page > pages) page = pages;
-  cards.forEach(function(c, i){ c.style.display = (i >= (page-1)*PER && i < page*PER) ? '' : 'none'; });
-  ['cardNavTop','cardNavBottom'].forEach(function(id){
-    var nav = document.getElementById(id);
-    if (!nav) return;
-    nav.innerHTML = '';
-    nav.style.display = pages > 1 ? '' : 'none';
-    for (var p = 1; p <= pages; p++) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = p;
-      if (p === page) b.className = 'saps-current';
-      b.onclick = (function(n){ return function(){ page = n; draw(); window.scrollTo(0, 0); }; })(p);
-      nav.appendChild(b);
+function groupOf(s){ return byKey[s.v] ? byKey[s.v].key : 'other'; }
+function okAges(s){ var v = byKey[s.v]; return !ages || !!(v && v.allAges !== 'no'); }
+function agesSetting(){
+  try { return APP ? !!(APP.allAgesOnly && APP.allAgesOnly()) : localStorage.getItem('saps.allAges') === '1'; } catch (e) { return false; }
+}
+
+function readLink(){
+  var parts = decodeURIComponent((location.hash || '').slice(1)).toLowerCase().split('&'), was = pick;
+  pick = ''; noTix = false; ages = agesSetting();
+  parts.forEach(function(p){
+    if (p === 'saps') pick = 'saps';
+    else if (p === 'all-ages') ages = true;
+    else if (p === 'no-ticket-links') noTix = true;
+    else if (p.indexOf('venue=') === 0) {
+      var k = key(p.slice(6));
+      pick = k === 'saps' || k === 'other' ? k : byKey[k] ? byKey[k].key : '';
     }
   });
+  // a link to a venue should never look empty just because its shows have no ticket links
+  if (pick && pick !== 'saps' && !noTix) {
+    var here = SHOWS.filter(function(s){ return groupOf(s) === pick; });
+    if (here.length && !here.some(function(s){ return s.u; })) noTix = true;
+  }
+  if (pick !== was) page = 1;
 }
-window.SAPS_paginate = draw;
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
+function writeLink(){
+  var h = [];
+  if (pick === 'saps') h.push('saps'); else if (pick) h.push('venue=' + pick);
+  if (noTix && pick !== 'saps') h.push('no-ticket-links');
+  if (ages) h.push('all-ages');
+  try { history.replaceState(null, '', location.pathname + location.search + (h.length ? '#' + h.join('&') : '')); } catch (e) {}
+}
+
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function away(a, href){ a.href = href; if (/^https?:/i.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; }
+function choose(k){ pick = k; page = 1; writeLink(); draw(); window.scrollTo(0, 0); }
+function secret(v){ return !v.address || /^ask a punk$/i.test(v.address.trim()); }
+function where(v){      // the address the way a map understands it
+  if (secret(v)) return '';
+  var a = v.address.replace(/\s*\([^)]*\)/g, ''), d = a.search(/\d/);
+  return (d > 0 ? a.slice(d) : a).replace(/[,\s]+$/, '').trim() + ', ' + v.city + ', WA';
+}
+function imageOf(s){ return 'images/' + encodeURIComponent(s.f); }
+
+function card(s, named){
+  var c = el('div', 'pv-show'), im = el('img'), info = el('div', 'pv-info'), v = byKey[s.v];
+  im.loading = 'lazy'; im.src = imageOf(s);
+  im.alt = 'Flyer: ' + [s.b.join(', '), (v ? v.name : s.n) && 'at ' + (v ? v.name : s.n), s.d].filter(Boolean).join(' ');
+  im.tabIndex = 0; im.setAttribute('role', 'button');
+  im.addEventListener('click', function(){ window.openViewer(imageOf(s)); });
+  im.addEventListener('keydown', function(e){ if (e.key === 'Enter') window.openViewer(imageOf(s)); });
+  c.appendChild(im);
+  if (s.d) info.appendChild(el('div', 'date', s.d));
+  if (s.b[0]) info.appendChild(el('div', 'headliner', s.b[0]));
+  if (s.b.length > 1) info.appendChild(el('div', 'lineup', s.b.slice(1).join(', ')));
+  if (named && v) {
+    var w = el('button', 'where', v.name); w.type = 'button';
+    w.addEventListener('click', function(){ noTix = noTix || !s.u; choose(v.key); });
+    info.appendChild(w);
+  } else if (s.n && !v) info.appendChild(el('div', 'lineup', s.n));
+  if (s.u) info.appendChild(away(el('a', 'ticket', 'Tickets'), s.u));
+  if (info.firstChild) c.appendChild(info);
+  return c;
+}
+function grid(list, named){ var g = el('div', 'pv-grid'); list.forEach(function(s){ g.appendChild(card(s, named)); }); return g; }
+
+function heading(v, alone){
+  var h = el('div', 'pv-head'), name = el('div', 'pv-name', v ? v.name : 'Other venues'), tag = v && { yes: 'All ages', sometimes: 'Sometimes all ages', no: '21+' }[v.allAges];
+  if (tag) name.appendChild(el('span', 'pv-tag ' + v.allAges, tag));
+  h.appendChild(name);
+  if (!v) return h;
+  if (v.address) h.appendChild(secret(v) ? el('span', 'pv-addr', v.address) :
+    away(el('a', 'pv-addr', v.address.replace(/\s*\(.*$/, '') + ', ' + v.city), 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(where(v))));
+  var links = el('div', 'pv-links');
+  [['Website', v.website], ['Instagram', v.instagram], ['Contact', v.contact]].forEach(function(l){ if (l[1]) links.appendChild(away(el('a', '', l[0]), l[1])); });
+  if (!alone) {
+    var more = el('a', '', 'Map'); more.href = '#venue=' + v.key + (noTix ? '&no-ticket-links' : '') + (ages ? '&all-ages' : '');
+    links.appendChild(more);
+  }
+  h.appendChild(links);
+  if (alone && where(v)) {
+    var m = el('iframe', 'pv-map'); m.loading = 'lazy'; m.title = 'Map of ' + v.name; m.referrerPolicy = 'no-referrer-when-downgrade';
+    m.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(where(v)) + '&z=16&output=embed';
+    h.appendChild(m);
+  }
+  return h;
+}
+
+function draw(){
+  var fits = SHOWS.filter(okAges), shown = fits.filter(function(s){ return noTix || s.u; }), saps = fits.filter(function(s){ return s.s; });
+  var groups = {}, keys, list = $('pvList'), pages = 1;
+  shown.forEach(function(s){ var k = groupOf(s); (groups[k] = groups[k] || []).push(s); });
+  if (pick && pick !== 'saps' && !groups[pick]) groups[pick] = [];       // the venue you're on stays in the menu
+  keys = Object.keys(groups).sort(function(a, b){ return (a === 'other' ? 1e6 : order[a]) - (b === 'other' ? 1e6 : order[b]); });
+
+  // the menu
+  var sel = $('pvPick'), last = null, box = sel;
+  sel.innerHTML = '';
+  function option(to, value, text){ var o = el('option', '', text); o.value = value; to.appendChild(o); }
+  option(sel, '', 'All Venues'); option(sel, 'saps', 'SAPS Events (' + saps.length + ')');
+  keys.forEach(function(k){
+    var v = byKey[k], city = v ? v.city : 'Other';
+    if (city !== last) { box = el('optgroup'); box.label = city; sel.appendChild(box); last = city; }
+    option(box, k, (v ? v.name : 'Other venues') + ' (' + groups[k].length + ')');
+  });
+  sel.value = pick;
+
+  // SAPS Events always shows every one of them
+  var t = $('pvNoTix'); t.checked = noTix || pick === 'saps'; t.disabled = pick === 'saps'; t.parentNode.classList.toggle('off', t.disabled);
+  $('pvAges').checked = ages;
+
+  list.innerHTML = '';
+  if (pick === 'saps') {
+    listed = saps;
+    list.appendChild(saps.length ? grid(saps, true) : el('div', 'pv-empty', ages ? 'No all-ages SAPS events right now.' : 'No SAPS events right now. Check back soon.'));
+  } else {
+    var use = pick ? [pick] : keys, city = null;
+    listed = [].concat.apply([], use.map(function(k){ return groups[k]; }));
+    pages = Math.max(1, Math.ceil(use.length / PER)); if (page > pages) page = pages;
+    use.slice((page - 1) * PER, page * PER).forEach(function(k){
+      var v = byKey[k], c = v ? v.city : 'Other';
+      if (c !== city && !(c === 'Other')) list.appendChild(el('div', 'pv-city', c));
+      city = c;
+      list.appendChild(heading(v, !!pick));
+      list.appendChild(groups[k].length ? grid(groups[k], false) : el('div', 'pv-empty', none(k)));
+    });
+    if (!use.length) list.appendChild(el('div', 'pv-empty', none('')));
+  }
+  count();
+  ['pvNavTop', 'pvNavEnd'].forEach(function(id){
+    var nav = $(id); nav.innerHTML = ''; nav.hidden = pages < 2;
+    for (var p = 1; p <= pages; p++) (function(p){
+      var b = el('button', p === page ? 'on' : '', String(p)); b.type = 'button'; b.setAttribute('aria-label', 'Page ' + p);
+      b.addEventListener('click', function(){ page = p; draw(); $('pv').scrollIntoView(); }); nav.appendChild(b);
+    })(p);
+  });
+}
+function inPick(s){ return !pick || pick === 'saps' ? !pick || s.s : groupOf(s) === pick; }
+function none(k){
+  if (k && ages && !SHOWS.filter(inPick).some(okAges)) return SHOWS.some(inPick) ? 'No all-ages shows here right now.' : 'No upcoming shows here right now.';
+  return SHOWS.some(function(s){ return inPick(s) && okAges(s); }) ? 'No shows with ticket links right now.' : 'No upcoming shows' + (k ? ' here' : '') + ' right now.';
+}
+function count(){
+  var box = $('pvCount'), hidden = pick === 'saps' || noTix ? 0 : SHOWS.filter(function(s){ return inPick(s) && okAges(s) && !s.u; }).length;
+  box.textContent = listed.length + (listed.length === 1 ? ' show' : ' shows') + (noTix || pick === 'saps' ? '' : ' with ticket links') + (hidden ? '. ' : '');
+  if (!hidden) return;
+  var b = el('button', 'pv-more', 'Show ' + hidden + ' without'); b.type = 'button';
+  b.addEventListener('click', function(){ noTix = true; writeLink(); draw(); });
+  box.appendChild(b);
+}
+
+// ---- zoomed-in flyers
+function fileOf(src){ var s = String(src).split('?')[0]; s = s.slice(s.lastIndexOf('/') + 1); try { return decodeURIComponent(s); } catch (e) { return s; } }
+window.SAPS_viewerFiles = function(){ return listed.map(function(s){ return s.f; }); };
+window.openViewer = function(src){
+  var f = fileOf(src), s = SHOWS.filter(function(x){ return x.f === f; })[0], info = $('viewerInfo');
+  info.innerHTML = '';
+  if (s) {
+    window.SAPS_TICKETS = window.SAPS_TICKETS || {};
+    if (s.u && !window.SAPS_TICKETS[f]) window.SAPS_TICKETS[f] = s.u;
+    if (s.d) info.appendChild(el('div', 'date', s.d));
+    if (s.b[0]) info.appendChild(el('div', 'headliner', s.b[0]));
+    if (s.b.length > 1) info.appendChild(el('div', 'lineup', s.b.slice(1).join(', ')));
+  }
+  $('viewerImg').src = src;
+  $('viewer').style.display = 'flex';
+};
+window.closeViewer = function(){ $('viewer').style.display = 'none'; };
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !document.querySelector('dialog[open]')) window.closeViewer(); });
+if (APP) $('viewerImg').addEventListener('click', function(e){      // the website's own menu script does this there
+  e.stopPropagation();
+  var r = this.getBoundingClientRect(), files = window.SAPS_viewerFiles(), i = files.indexOf(fileOf(this.src)) + (e.clientX - r.left < r.width / 2 ? -1 : 1);
+  if (i >= 0 && i < files.length) window.openViewer('images/' + encodeURIComponent(files[i]));
+});
+
+$('pvPick').addEventListener('change', function(){ choose(this.value); });
+$('pvNoTix').addEventListener('change', function(){ noTix = this.checked; page = 1; writeLink(); draw(); });
+$('pvAges').addEventListener('change', function(){ ages = this.checked; page = 1; writeLink(); draw(); });
+window.addEventListener('hashchange', function(){ readLink(); draw(); window.scrollTo(0, 0); });
+readLink(); draw();
 })();
 </script>
 <div class="saps-follow" style="display: flex; justify-content: center; gap: 40px; margin-top: 20px; font-size: 20px;">
@@ -721,8 +390,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <div class="Donate" style="margin-top:2px; text-align:center; font-size:20px;">
 <a href="https://www.paypal.me/electricblizzard" style="color:#00ff04; text-decoration:Bold;">Buy Me A Beer</a>
 </div>
-<script src="web/venues.js?v=8b60cfcd"></script>
+<script src="web/venues.js?v=ce3e3667"></script>
 <script src="web/submit.js?v=fca39dc9"></script>
-<script src="web/saps.js?v=937f4e78"></script>
+<script src="web/saps.js?v=0092f9db"></script>
 </body>
 </html>
