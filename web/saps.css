@@ -24,7 +24,7 @@ html.saps-web .saps-bar .saps-title{color:#fff;font-size:clamp(16px,4.4vw,28px);
 
 html.saps-web .saps-shade{position:fixed!important;inset:0;z-index:9100!important;margin:0!important;padding:0!important;border:0!important;background:rgba(0,0,0,.88)!important;display:none}
 html.saps-web .saps-shade.open{display:block}
-html.saps-web .saps-drawer{position:fixed!important;top:0;left:0;bottom:0;z-index:9200!important;width:340px;max-width:90vw;margin:0!important;padding:0!important;
+html.saps-web .saps-drawer{position:fixed!important;top:0;left:0;bottom:0;z-index:9200!important;width:290px;max-width:85vw;margin:0!important;padding:0!important;
   border:0!important;border-right:3px solid var(--saps-accent)!important;background:#000!important;transform:translateX(-105%);transition:transform .2s;
   overflow-y:auto;display:flex;flex-direction:column;box-sizing:border-box}
 html.saps-web .saps-drawer.open{transform:none}
@@ -32,7 +32,6 @@ html.saps-web .saps-drawer .saps-dtitle{padding:18px 20px 8px;color:var(--saps-a
 html.saps-web .saps-drawer .saps-dbar{height:3px;margin:0 20px 8px;background:var(--saps-accent)}
 html.saps-web .saps-drawer a.saps-item,html.saps-web .saps-drawer button.saps-item{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:42px;padding:6px 20px;
   background:none;border:0;color:#fff;font-size:17px;font-weight:bold;text-align:left;text-decoration:none;cursor:pointer}
-html.saps-web .saps-drawer .saps-item{font-size:clamp(11px,3.9vw,16px)!important;white-space:nowrap}
 html.saps-web .saps-drawer .saps-item svg{width:22px;height:22px;fill:var(--saps-accent);flex:none}
 html.saps-web .saps-drawer .saps-item:hover,html.saps-web .saps-drawer .saps-item.current{background:#1d1d1d}
 html.saps-web .saps-drawer .saps-sep{height:1px;margin:6px 0;background:#2a2a2a}
