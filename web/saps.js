@@ -232,9 +232,11 @@
     if (!v || !v.address) return null;
     var box = document.createElement('div');
     box.className = 'saps-venue';
-    var name = document.createElement('div');
+    var name = document.createElement('a');       // opens the venue on the Presales + Venues page
     name.className = 'saps-venue-name';
     name.textContent = v.name;
+    name.href = 'presales.html#venue=' + key(v.name) + ((window.SAPS_TICKETS || {})[file] ? '' : '&no-ticket-links');
+    name.addEventListener('click', function (e) { e.stopPropagation(); if (window.closeViewer) window.closeViewer(); });
     box.appendChild(name);
     box.appendChild(addressLink(v));
     return box;
@@ -270,11 +272,11 @@
   drawer.innerHTML = '<div class="saps-dtitle">Seattle<br>Area<br>Punk<br>Shows</div><div class="saps-dbar"></div>' +
     item(ix + '#bookmarks', ICON.saved, 'Bookmarked Events', 'bookmarks') +
     '<div class="saps-sep"></div>' +
-    item('presales.html', ICON.ticket, 'Presales + Venues', 'presales') +
     (!window.SAPS_NEWS ? '' : item('news.html', ICON.news, 'News', 'news')) +
+    item('calendar.html', ICON.event, 'Calendar', 'calendar') +
     item(ix + '#', ICON.home, 'All Shows', 'all') +
-    item('calendar.html', ICON.event, 'Calendar View', 'calendar') +
     item(window.SAPS_SUBMIT ? 'submit.html' : 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Flyer submission'), ICON.mail, 'Submit a Flyer', window.SAPS_SUBMIT ? 'submit' : '') +
+    item('presales.html', ICON.ticket, 'Presales + Venues', 'presales') +
     '<div class="saps-sep"></div>' +
     item(ix + '#settings', ICON.settings, 'Settings', 'settings') +
     '<div class="saps-logo"><img src="web/logo.png" alt=""></div>';
