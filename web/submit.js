@@ -1,9 +1,9 @@
-/* The "Book a Show" popup, and "Submit a Flyer": a popup over whatever page you're on (or the page itself, on submit.html). Turns the picture into a
+/* "Submit a Flyer": a popup over whatever page you're on (or the page itself, on submit.html). Turns the picture into a
    1600px wide .jpg in the browser, then sends it to SAPS to approve. */
 (function () {
   if (window.SAPS_openSubmit) return;
   var $ = function (i) { return document.getElementById(i); }, WIDTH = 1600, MAX = 20 * 1024 * 1024, APP = window.SAPSApp;
-  var ready = null, turn = 0, dialog = null, booking = null, showing = null, EMAIL = 'seattleareapunkshows@gmail.com', form = null, filled = {};
+  var ready = null, turn = 0, dialog = null, form = null, filled = {};
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function key(n) { return String(n || '').toLowerCase().trim().replace(/^the\s+/, '').replace(/[^a-z0-9]/g, ''); }
@@ -11,8 +11,9 @@
 
   function markup() {
     return '<h2>Submit a Flyer</h2>' +
+      '<div id="subAbout"><p>SAPS is a curated show list. We focus on punk, metal, hardcore, goth, emo, grindcore and skacore related live events around Western Washington. Not every submission gets posted.</p></div>' +
       '<form id="subForm">' +
-      '<label class="sub-file"><img id="subPreview" alt="Your flyer" hidden><b id="subPick">Select an Image</b>' +
+      '<label class="sub-file"><img id="subPreview" alt="Your flyer" hidden><b id="subPick">Choose the flyer</b><small>.jpg, .png or .webp, up to 20 MB</small>' +
       '<input type="file" id="subFile" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></label>' +
       '<p class="sub-note" id="subNote" role="status" hidden>Filled in from the file name. Check that it\'s right.</p>' +
       '<label>Date of the show<input type="date" id="subDate" required></label>' +
@@ -25,7 +26,7 @@
       '<label>Lineup <small>(optional)</small><input id="subLineup" maxlength="300" autocomplete="off" placeholder="Headliner, Support band, Opener"></label>' +
       '<label>Ticket link <small>(optional)</small><input id="subTickets" inputmode="url" maxlength="500" autocomplete="off" autocapitalize="none" placeholder="https://"></label>' +
       '<div class="sub-trap" aria-hidden="true"><label>Leave this empty<input id="subWebsite" tabindex="-1" autocomplete="off"></label></div>' +
-      '<button id="subGo">Submit</button><p class="sub-msg" id="subMsg" role="alert"></p></form>' +
+      '<button id="subGo">Send flyer</button><p class="sub-msg" id="subMsg" role="alert"></p></form>' +
       '<p class="sub-done" id="subDone" role="status" hidden>Thanks for submitting! Your post is waiting to be approved.</p>';
   }
 
@@ -182,7 +183,7 @@
     $('subFile').addEventListener('change', function () {
       var f = this.files[0], mine = ++turn, box = $('subPreview');
       ready = null; say(''); box.hidden = true;
-      if (!f) { $('subPick').textContent = 'Select an Image'; return; }
+      if (!f) { $('subPick').textContent = 'Choose the flyer'; return; }
       autofill(f.name);
       $('subPick').textContent = 'Getting it ready...';
       convert(f).then(function (b) {
@@ -192,7 +193,7 @@
         box.src = URL.createObjectURL(b); box.hidden = false; $('subPick').textContent = 'Pick a different image';
       }).catch(function (e) {
         if (mine !== turn) return;
-        $('subFile').value = ''; $('subPick').textContent = 'Select an Image'; say(e.message);
+        $('subFile').value = ''; $('subPick').textContent = 'Choose the flyer'; say(e.message);
       });
     });
 
@@ -200,7 +201,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!ready) { say($('subFile').files.length ? 'One moment, the image is still being prepared.' : 'Select an image first.'); return; }
+      if (!ready) { say($('subFile').files.length ? 'One moment, the image is still being prepared.' : 'Choose the flyer first.'); return; }
       var go = $('subGo'), v = $('subVenue').value;
       go.disabled = true; go.textContent = 'Sending...'; say('');
       base64(ready).then(function (img) {
@@ -210,80 +211,52 @@
         }).then(function (r) { return r.json(); }).catch(function () { throw new Error("It didn't go through. Check your connection and try again, or email the flyer to seattleareapunkshows@gmail.com."); });
       }).then(function (r) {
         if (!r.ok) throw new Error(r.error || 'Something went wrong. Please try again.');
-        form.hidden = true; $('subDone').hidden = false;
+        form.hidden = true; $('subAbout').hidden = true; $('subDone').hidden = false;
         if (dialog) { var d = dialog; d.scrollTop = 0; setTimeout(function () { if (d.open) d.close(); }, 6000); } else window.scrollTo(0, 0);
-      }).catch(function (x) { say(x.message); go.disabled = false; go.textContent = 'Submit'; });
+      }).catch(function (x) { say(x.message); go.disabled = false; go.textContent = 'Send flyer'; });
     });
   }
 
-  // the app shows some pages zoomed out, so a popup is scaled back up to a normal reading size there
+  // the app shows some pages zoomed out, so the popup is scaled back up to a normal reading size there
   function fit() {
-    if (!showing) return;
+    if (!dialog) return;
     var w = document.documentElement.clientWidth, z = APP ? Math.max(1, w / (window.screen.width || w)) : 1;
+    dialog.style.zoom = z > 1.15 ? z : 1;
     if (z <= 1.15) z = 1;
-    showing.style.zoom = z;
-    showing.style.width = Math.min(showing.sapsWidth, Math.floor(w / z) - 20) + 'px';
-    showing.style.maxHeight = Math.floor(window.innerHeight / z) - 24 + 'px';
-  }
-
-  function popup(name, width, inner, closed) {
-    var d = document.createElement('dialog');
-    if (!d.showModal) return null;
-    d.className = 'saps-submit saps-pop';
-    d.sapsWidth = width;
-    d.setAttribute('aria-label', name);
-    d.innerHTML = '<button type="button" class="sub-x" aria-label="Close">&#10005;</button>' + inner;
-    document.body.appendChild(d);
-    d.querySelector('.sub-x').addEventListener('click', function () { d.close(); });
-    d.addEventListener('close', function () {
-      showing = null;
-      document.documentElement.classList.remove('saps-popped');
-      window.removeEventListener('resize', fit);
-      if (APP && APP.overlay) APP.overlay(false);
-      if (closed) closed();
-    });
-    return d;
-  }
-
-  function show(d) {
-    if (d.open) return true;
-    if (showing) showing.close();
-    d.showModal(); showing = d; fit(); window.addEventListener('resize', fit);
-    document.documentElement.classList.add('saps-popped');
-    if (APP && APP.overlay) APP.overlay(true);
-    var back = window.sapsCloseOverlay;                                       // the app's Back button closes the popup first
-    if (APP && !(back && back.sub)) {
-      window.sapsCloseOverlay = function () { if (showing) { showing.close(); return true; } return back ? back() : false; };
-      window.sapsCloseOverlay.sub = true;
-    }
-    return true;
+    dialog.style.width = Math.min(620, Math.floor(w / z) - 20) + 'px';
+    dialog.style.maxHeight = Math.floor(window.innerHeight / z) - 24 + 'px';
   }
 
   window.SAPS_openSubmit = function () {
     if (!window.SAPS_SUBMIT) return false;
     if ($('subHere')) { window.scrollTo(0, 0); return true; }
     if (!dialog) {
-      dialog = popup('Submit a Flyer', 620, markup(), function () {
-        if (!$('subDone').hidden) { dialog.remove(); dialog = null; }          // sent, so the next one starts fresh
+      dialog = document.createElement('dialog');
+      if (!dialog.showModal) { dialog = null; return false; }
+      dialog.className = 'saps-submit saps-pop';
+      dialog.setAttribute('aria-label', 'Submit a Flyer');
+      dialog.innerHTML = '<button type="button" class="sub-x" aria-label="Close">&#10005;</button>' + markup();
+      document.body.appendChild(dialog);
+      dialog.querySelector('.sub-x').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('close', function () {
+        document.documentElement.classList.remove('saps-popped');
+        window.removeEventListener('resize', fit);
+        if (APP && APP.overlay) APP.overlay(false);
+        if (!$('subDone').hidden) { dialog.remove(); dialog = null; }        // sent, so the next one starts fresh
       });
-      if (!dialog) return false;
       wire();
     }
-    return show(dialog);
-  };
-
-  // ---- "Book a Show"
-  window.SAPS_openBooking = function () {
-    if (!booking) {
-      booking = popup('Book a Show', 440,
-        '<h2>ABOUT</h2><p>Seattle Area Punk Shows is more than just a local showlist, we do event organizing, logo, album, and flyer commissions too! ' +
-        'With 17 years experience helping artists, venues, promoters, and fans in the DIY punk scene get connected.</p>' +
-        '<h2>CONTACT</h2><p>If you would like to contact SAPS for event bookings, collaborations or commissions send an email to <span class="book-mail">' + EMAIL + '</span></p>' +
-        '<a class="book-go" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Booking') + '">Contact</a>');
-      if (!booking) return false;
-      booking.classList.add('saps-book');
+    if (!dialog.open) {
+      dialog.showModal(); fit(); window.addEventListener('resize', fit);
+      document.documentElement.classList.add('saps-popped');
+      if (APP && APP.overlay) APP.overlay(true);
+      var back = window.sapsCloseOverlay;                                     // the app's Back button closes the popup first
+      if (APP && !(back && back.sub)) {
+        window.sapsCloseOverlay = function () { if (dialog && dialog.open) { dialog.close(); return true; } return back ? back() : false; };
+        window.sapsCloseOverlay.sub = true;
+      }
     }
-    return show(booking);
+    return true;
   };
 
   function here() { var el = $('subHere'); if (el && !$('subForm')) { el.innerHTML = markup(); wire(); } }
