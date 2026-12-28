@@ -46,7 +46,6 @@
     settings: 'M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94 0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6 3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z',
     link: 'M3.9,12c0,-1.71 1.39,-3.1 3.1,-3.1h4V7H7c-2.76,0 -5,2.24 -5,5s2.24,5 5,5h4v-1.9H7c-1.71,0 -3.1,-1.39 -3.1,-3.1zM8,13h8v-2H8v2zm9,-6h-4v1.9h4c1.71,0 3.1,1.39 3.1,3.1s-1.39,3.1 -3.1,3.1h-4V17h4c2.76,0 5,-2.24 5,-5s-2.24,-5 -5,-5z',
     news: 'M4,4h16c1.1,0 2,0.9 2,2v12c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2V6c0,-1.1 0.9,-2 2,-2zM5,7v3h14V7H5zM5,12v5h6v-5H5zM13,12v2h6v-2h-6zM13,15.5v1.5h6v-1.5h-6z',
-    mic: 'M12,14c1.66,0 2.99,-1.34 2.99,-3L15,5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6c0,1.66 1.34,3 3,3zM17.3,11c0,3 -2.54,5.1 -5.3,5.1S6.7,14 6.7,11H5c0,3.41 2.72,6.23 6,6.72V21h2v-3.28c3.28,-0.48 6,-3.3 6,-6.72h-1.7z',
     beer: 'M7,2h10l-1,4H8zM6,7h12v11c0,2.21 -1.79,4 -4,4h-4c-2.21,0 -4,-1.79 -4,-4z'
   };
   function svg(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>'; }
@@ -279,7 +278,6 @@
     item(window.SAPS_SUBMIT ? 'submit.html' : 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Flyer submission'), ICON.mail, 'Submit a Flyer', window.SAPS_SUBMIT ? 'submit' : '') +
     item('presales.html', ICON.ticket, 'Presales + Venues', 'presales') +
     '<div class="saps-sep"></div>' +
-    item('mailto:' + EMAIL + '?subject=Booking', ICON.mic, 'Book a Show', 'book') +
     item(ix + '#settings', ICON.settings, 'Settings', 'settings') +
     '<div class="saps-logo"><img src="web/logo.png" alt=""></div>';
   document.body.insertBefore(drawer, document.body.firstChild);
@@ -293,7 +291,6 @@
     if (!a) return;
     openMenu(false);
     if (a.getAttribute('data-view') === 'submit' && window.SAPS_openSubmit && window.SAPS_openSubmit()) e.preventDefault();
-    if (a.getAttribute('data-view') === 'book' && window.SAPS_openBooking && window.SAPS_openBooking()) e.preventDefault();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMenu(false); });
   function updateMenuCount() {
