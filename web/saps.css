@@ -100,7 +100,7 @@ html.saps-web .saps-close svg{width:30px;height:30px;display:block}
 html.saps-web .saps-close svg path{fill:none!important}
 
 @media (max-width:600px){
-  html.saps-web body>*:not(.saps-bar):not(.saps-drawer):not(.saps-shade):not(.saps-pop){margin:12px 8px!important;padding:10px!important}
+  html.saps-web body>*:not(.saps-bar):not(.saps-drawer):not(.saps-shade){margin:12px 8px!important;padding:10px!important}
 }
 html.saps-web .saps-follow-row{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0}
 html.saps-web .saps-follow-row .saps-button{flex:1 1 120px;text-align:center}
@@ -147,9 +147,9 @@ html.saps-web .saps-follow-row .saps-apk{flex-basis:100%}
 /* Submit a Flyer */
 .saps-submit.saps-submit{box-sizing:border-box;color:#fff}
 .saps-submit.saps-submit,.saps-submit.saps-submit *{font-family:'SAPS Typewriter','Special Elite','Courier New',monospace!important;letter-spacing:normal!important}
-section.saps-submit{width:min(94%,640px);margin:20px auto!important;padding:22px!important;border:3px solid var(--saps-accent,#92dd3b)!important}
+section.saps-submit{width:min(94%,640px);margin:20px auto!important;padding:22px!important}
 .saps-submit h2{font-size:28px;line-height:1.2;margin:0 44px 14px 0;color:#fff}
-.saps-pop{position:fixed;margin:auto!important;padding:22px!important;overflow-y:auto;overscroll-behavior:contain;background:#0b0b0b!important;border:3px solid var(--saps-accent,#92dd3b)!important;border-radius:0}
+.saps-pop{position:fixed;margin:auto!important;padding:22px!important;overflow-y:auto;overscroll-behavior:contain;background:#0b0b0b!important;border:3px dashed var(--saps-accent,#92dd3b)!important;border-radius:0}
 .saps-pop::backdrop{background:rgba(0,0,0,.5)}
 html.saps-popped{overflow:hidden!important}
 .saps-submit .sub-x.sub-x{position:absolute;top:10px;right:10px;width:44px;min-height:44px;height:44px;padding:0;font-size:22px;color:#fff!important;background:transparent!important}
@@ -171,12 +171,6 @@ html.saps-popped{overflow:hidden!important}
 .saps-submit .sub-msg{min-height:1.5em;margin:12px 0 0;color:#ff8a8a}
 .saps-submit .sub-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .saps-submit .sub-done{font-size:22px;text-align:center;margin:24px 0}
-.saps-book.saps-pop{padding:18px 20px 20px!important}
-.saps-book h2{font-size:20px;margin:0 40px 6px 0;color:var(--saps-accent,#92dd3b)}
-.saps-book p{font-size:15px;line-height:1.45;margin:0 0 16px}
-.saps-book .book-mail{overflow-wrap:anywhere}
-.saps-book .sub-x.sub-x{top:4px;right:4px}
-.saps-book .book-go{display:block;box-sizing:border-box;padding:12px;font-size:17px;font-weight:bold;line-height:1.2;text-align:center;text-decoration:none;color:#000!important;background:var(--saps-accent,#92dd3b)}
 
 /* zoomed-in Pre-Sales flyers */
 #viewer.saps-cardview img{max-height:60%!important;cursor:pointer}
